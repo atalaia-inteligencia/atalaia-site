@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atalaia Inteligência · No customer left unanswered</title>
+<title>Atalaia Inteligência · Sell more on WhatsApp with AI</title>
 <meta name="description" content="AI on WhatsApp for companies that sell products: it answers from your catalog, hands your team whatever needs a person, and makes sure no customer is left unanswered, with everything in numbers.">
 <meta name="theme-color" content="#1F2421">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -23,7 +23,7 @@
 <link rel="alternate" hreflang="x-default" href="https://atalaiainteligencia.com.br/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atalaia Inteligência">
-<meta property="og:title" content="Atalaia Inteligência · No customer left unanswered">
+<meta property="og:title" content="Atalaia Inteligência · Sell more on WhatsApp with AI">
 <meta property="og:description" content="AI on WhatsApp for companies that sell products: it answers from your catalog, hands your team whatever needs a person, and makes sure no customer is left unanswered, with everything in numbers.">
 <meta property="og:url" content="https://atalaiainteligencia.com.br/en/">
 <meta property="og:image" content="https://atalaiainteligencia.com.br/og.png">
@@ -31,7 +31,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Atalaia Inteligência · No customer left unanswered">
+<meta name="twitter:title" content="Atalaia Inteligência · Sell more on WhatsApp with AI">
 <meta name="twitter:description" content="AI on WhatsApp for companies that sell products: it answers from your catalog, hands your team whatever needs a person, and makes sure no customer is left unanswered, with everything in numbers.">
 <meta name="twitter:image" content="https://atalaiainteligencia.com.br/og.png">
 <style>
@@ -123,6 +123,8 @@ svg:has(.atalaia-brasa) { overflow: visible; }
 /* Celular: o botão de VENDA fica sempre à vista (o site anterior tinha "Começar" no topo; tirar seria regressão).
    Quem encolhe é o acesso do cliente, que vira ícone de 44 px com rótulo acessível. */
 .topo .btn .lg { display: none; }
+.topo .btn.so-largo { display: none; }
+@media (min-width: 600px) { .topo .btn.so-largo { display: inline-flex; } }
 .topo .btn.contorno { width: 44px; padding: 0; }
 .topo .btn.contorno .rot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 600px) { .topo .btn .lg { display: inline; } .topo .btn .sm { display: none; } .topo .btn.contorno { width: auto; padding: 0 16px; } .topo .btn.contorno .rot { position: static; width: auto; height: auto; clip-path: none; } }
@@ -150,6 +152,14 @@ svg:has(.atalaia-brasa) { overflow: visible; }
 @media (min-width: 1040px) and (min-aspect-ratio: 1/1) { .hero-txt { grid-template-columns: 1.25fr 1fr; align-items: end; } }
 
 /* palco: chat e fila, um causando o outro */
+.bv { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 24px; align-items: center; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--fio); border-radius: 24px; background: rgba(230,228,220,.03); }
+@media (min-width: 800px) { .bv { grid-template-columns: 1fr minmax(240px, 300px); gap: clamp(32px, 5vw, 80px); } }
+.bv h2 { font-size: var(--t3); margin-top: 14px; max-width: 18em; }
+.bv-txt p:not(.olho) { color: var(--fg2); margin-top: 14px; max-width: 34em; }
+.bv .gente b { color: var(--fg); }
+.bv-video { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.bv-video video { display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
+.bv-video figcaption { font-family: var(--mono); font-size: var(--t-1); color: var(--fg3); text-align: center; }
 .palco-wrap { container-type: inline-size; margin-top: clamp(36px, 5vw, 72px); }
 /* minmax(0,1fr): sem isso a coluna única cresce até o conteúdo mínimo (296 px) e em 290 px úteis
    (320 com barra de rolagem, ou 1280 com zoom de 400%) o chat e a fila eram cortados 22 px à direita */
@@ -599,6 +609,18 @@ button.diag-enviar { border: 0; cursor: pointer; font: inherit; font-weight: 650
 .plano .preco { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
 .plano .preco b { font-size: var(--t4); letter-spacing: -0.03em; line-height: 1; }
 .plano .preco .rs, .plano .preco .mes { color: var(--fg2); font-size: var(--t1); }
+.lanc { margin-top: clamp(20px, 2.4vw, 28px); display: inline-block; padding: 10px 16px; border: 1px solid var(--ouro); border-radius: 14px; color: var(--fg); }
+.lanc b { color: var(--ouro-claro); }
+.plano .de { margin-top: 8px; margin-bottom: -6px; color: var(--fg2); font-family: var(--mono); font-size: var(--t1); }
+.plano .de s { text-decoration-thickness: 3px; text-decoration-color: var(--ouro); }
+.zap-flut { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--ouro); color: var(--carvao); font-weight: 700; white-space: nowrap; font-size: var(--t0); text-decoration: none; box-shadow: 0 12px 32px -10px rgba(0,0,0,.55); transition: transform 220ms var(--ease), background 220ms; }
+.zap-flut.oculto { opacity: 0; visibility: hidden; transform: translateY(12px); pointer-events: none; transition: opacity 220ms, transform 220ms var(--ease), visibility 0s 220ms; }
+.zap-flut { transition: opacity 220ms, transform 220ms var(--ease), background 220ms, visibility 0s; }
+.zap-flut:hover { background: var(--ouro-claro); }
+.zap-flut:active { transform: scale(.97); }
+.zap-flut:focus-visible { outline: 3px solid var(--pedra); outline-offset: 3px; box-shadow: 0 0 0 6px var(--carvao); }
+.zap-flut svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .zap-flut { transition: none; } }
 .plano .anual { font-family: var(--mono); font-size: var(--t-1); color: var(--ouro-claro); }
 .inclui { margin-top: clamp(28px, 3vw, 40px); display: grid; gap: 10px 28px; list-style: none; }
 @media (min-width: 700px) { .inclui { grid-template-columns: 1fr 1fr; } }
@@ -1376,7 +1398,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
         </details>
       </nav>
       <a class="btn contorno" href="https://painel.atalaiainteligencia.com.br" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span class="rot">Customer login</span></a>
-      <a class="btn cheio" href="#diag"><span class="lg">Get it for my company</span><span class="sm">Get started</span></a>
+      <a class="btn cheio so-largo" href="https://wa.me/553198314312?text=Talk%20to%20the%20team" target="_blank" rel="noopener">Talk to the team</a>
     </div>
   </div>
 </header>
@@ -1387,19 +1409,33 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
   <div class="miolo">
     <div class="hero-txt">
       <div>
-        <p class="olho">AI customer service on WhatsApp</p>
-        <h1 class="rv-linhas" style="margin-top:18px">No customer left unanswered. <em>And the proof, in numbers.</em></h1>
+        <p class="olho">Welcome to Atalaia</p>
+        <h1 class="rv-linhas" style="margin-top:18px">Sell more on WhatsApp <em>with AI.</em></h1>
       </div>
       <div>
-        <p class="grande">Anyone can have a bot that answers. Atalaia takes care of what comes after: if the person who picked up the conversation goes quiet, the AI talks to the customer again, the dashboard alerts that person and the manager, and you see everything in numbers.</p>
+        <p class="grande">It serves all your customers at the same time and hands your team the ones who are ready to buy.</p>
         <p class="pra-quem">For companies that sell over WhatsApp and have a team handling the conversations.</p>
         <div class="cta">
-          <a class="btn cheio" href="#diag">See if it fits my company</a>
+          <a class="btn cheio" href="https://wa.me/553198314312?text=Talk%20to%20the%20team" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>Talk to the team</a>
           <a class="texto" href="#demo">or try the conversation below</a>
         </div>
       </div>
     </div>
 
+    <div class="bv">
+      <div class="bv-txt">
+        <p class="olho">Glad you're here</p>
+        <h2>See our AI in a job interview.</h2>
+        <p>It answers the questions every business owner asks: how long it takes to learn, what it does about discounts, when it hands the customer over to a person. And you see the product really working.</p>
+        <p class="gente"><b>There are people behind the AI.</b> The Atalaia team sets up, monitors and tunes your company's AI. Whenever you want, just get in touch.</p>
+      </div>
+      <figure class="bv-video">
+        <video controls preload="none" playsinline width="720" height="1280" poster="/video/entrevista-capa.jpg" aria-label="Video: job interview with Atalaia's AI, 1 minute 22 seconds, in Portuguese with Portuguese captions">
+          <source src="/video/entrevista.mp4" type="video/mp4">
+        </video>
+        <figcaption>1 min 22 s · in Portuguese, with captions · fictional company, real product</figcaption>
+      </figure>
+    </div>
     <div class="palco-wrap" id="demo">
       <div class="palco">
         <div class="lado">
@@ -2084,24 +2120,26 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
     <p class="olho">Pricing</p>
     <h2 class="rv-linhas" style="margin-top:16px">You pay per conversation, not per agent</h2>
     <p class="sub rv">Your whole team joins at no per-person cost. Every tier has the same AI, the same dashboard and the same setup.</p>
+    <p class="lanc rv"><b>Launch price.</b> Anyone who subscribes by December 31, 2026 gets 12 months with no price increase.</p>
     <div class="planos">
       <article class="plano rv">
         <h3>Starter</h3>
         <p class="vol"><b>500</b> conversations per month</p>
-        <p class="preco"><span class="rs">R$</span><b>2,900</b><span class="mes">/month</span></p>
-        <p class="anual">R$ 2,465/month on the annual plan</p>
+        <p class="de">Was <s>R$ 2,900</s></p>
+        <p class="preco"><span class="rs">R$</span><b>1,500</b><span class="mes">/month</span></p>
+        <p class="anual">R$ 1,275/month on the annual plan</p>
       </article>
       <article class="plano rv">
         <h3>Growth</h3>
-        <p class="vol"><b>2,500</b> conversations per month</p>
-        <p class="preco"><span class="rs">R$</span><b>5,500</b><span class="mes">/month</span></p>
-        <p class="anual">R$ 4,675/month on the annual plan</p>
+        <p class="vol"><b>1,400</b> conversations per month</p>
+        <p class="preco"><span class="rs">R$</span><b>3,900</b><span class="mes">/month</span></p>
+        <p class="anual">R$ 3,315/month on the annual plan</p>
       </article>
       <article class="plano rv">
         <h3>Scale</h3>
-        <p class="vol">Over <b>2,500</b> conversations per month or multiple locations</p>
+        <p class="vol">Over <b>1,400</b> conversations per month or multiple locations</p>
         <p class="preco consulta"><b>Custom pricing</b></p>
-        <p class="anual"><a href="#diag">Talk to us</a></p>
+        <p class="anual">Built with you. <a href="https://wa.me/553198314312?text=Talk%20to%20the%20team" target="_blank" rel="noopener">Talk to the team</a></p>
       </article>
     </div>
     <ul class="inclui rv">
@@ -2114,8 +2152,8 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
       <li>WhatsApp calling included, enabled once your account reaches the level Meta requires</li>
     </ul>
     <div class="regras rv">
-      <p><b>Over your tier?</b> Each extra conversation costs R$ 3. On Starter, you never pay more than Growth. On Growth, if you go over 2,500 conversations in a month, we'll talk to you about Scale before charging for the overage.</p>
-      <p><b>Monthly with no lock-in.</b> Annual is 15% off, with a 12-month contract.</p>
+      <p><b>Over your tier?</b> Each extra conversation costs R$ 3. On Starter, you never pay more than Growth. On Growth, if you go over 1,400 conversations in a month, we'll talk to you about Scale before charging for the overage.</p>
+      <p><b>Monthly with no lock-in.</b> Annual is 15% off, with a 12-month contract. From month 13, the price is adjusted once a year by the IPCA, Brazil's official consumer price index.</p>
       <p><b>The number is yours,</b> in your Meta Business account. Meta bills WhatsApp fees directly to you; Atalaia adds nothing on top.</p>
       <p><b>Want us close by?</b> Assisted setup, with training and follow-up for your team: R$ 5,000, optional.</p>
     </div>
@@ -2132,7 +2170,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
       <details class="rv"><summary>How is this different from the big customer service platforms?</summary><p>On those, you usually pay per agent, set the time limits and build the reports yourself. Here it all comes ready, the team is unlimited and we build the AI from your catalog.</p></details>
       <details class="rv"><summary>Is the WhatsApp number mine?</summary><p>Yes. It stays in your Meta Business account, and Meta bills WhatsApp fees directly to you. Atalaia adds nothing on top.</p></details>
       <details class="rv"><summary>How is a conversation counted?</summary><p>Each customer who talks to you counts once per day. If they come back the next day, it counts again.</p></details>
-      <details class="rv"><summary>What if I go over my tier?</summary><p>Each extra conversation costs R$ 3. On Starter, you never pay more than Growth. On Growth, if you go over 2,500 conversations in a month, we'll talk to you about Scale before charging for the overage.</p></details>
+      <details class="rv"><summary>What if I go over my tier?</summary><p>Each extra conversation costs R$ 3. On Starter, you never pay more than Growth. On Growth, if you go over 1,400 conversations in a month, we'll talk to you about Scale before charging for the overage.</p></details>
       <details class="rv"><summary>Does the AI give prices to customers?</summary><p>You decide. Without your management system connected, it doesn't quote prices: the quote comes from your team. With the system connected, as a separately quoted service, it checks your price table and can build the quote. Either way, it never makes up a price, delivery time or stock level.</p></details>
       <details class="rv"><summary>Can I change what the AI says after it goes live?</summary><p>Yes, and it's included in your subscription. Promotions, campaigns, new products and fixes: you ask, and we update the AI within 2 business days.</p></details>
       <details class="rv"><summary>Is there a long-term commitment?</summary><p>On the monthly plan, no. The annual plan is 15% off with a 12-month contract.</p></details>
@@ -2165,6 +2203,27 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
     </div>
   </div>
 </section>
+<a class="zap-flut" href="https://wa.me/553198314312?text=Talk%20to%20the%20team" target="_blank" rel="noopener" aria-label="Talk to the Atalaia team on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Talk to the team</span></a>
+<script>
+/* The floating button only shows once the top button leaves the screen, so two identical buttons are never in view. */
+(function () {
+  var f = document.querySelector('.zap-flut'), alvo = document.querySelector('.hero .cta');
+  if (!f || !alvo || !('IntersectionObserver' in window)) return;
+  function mostra(sim) { f.classList.toggle('oculto', !sim); if (sim) { f.removeAttribute('aria-hidden'); f.removeAttribute('tabindex'); } else { f.setAttribute('aria-hidden', 'true'); f.setAttribute('tabindex', '-1'); } }
+  mostra(false);
+  /* It collapses when scrolling down (so it does not cover the text being read) and comes back when scrolling up. */
+  var foraDoTopo = false, descendo = false, ultimoY = window.scrollY, pedido = false;
+  function atualiza() { mostra(foraDoTopo && !descendo); }
+  window.addEventListener('scroll', function () {
+    if (pedido) return; pedido = true;
+    requestAnimationFrame(function () {
+      pedido = false; var y = window.scrollY, dy = y - ultimoY;
+      if (Math.abs(dy) > 6) { descendo = dy > 0; ultimoY = y; atualiza(); }
+    });
+  }, { passive: true });
+  new IntersectionObserver(function (es) { foraDoTopo = !es[0].isIntersecting; atualiza(); }).observe(alvo);
+})();
+</script>
 </main>
 
 <footer>
@@ -2607,7 +2666,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
     chipsEl.innerHTML = "";
     ids.forEach(function (id) { chip(NOS[id].pergunta, function () { escolher(id); }); });
     if (fim) {
-      var a = document.createElement("a"); a.className = "chip link"; a.href = "#diag"; a.textContent = "Get it for my company";
+      var a = document.createElement("a"); a.className = "chip link"; a.href = "https://wa.me/553198314312?text=Talk%20to%20the%20team"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Talk to the team";
       a.addEventListener("click", function () { podeRolar = false; });    
       chipsEl.appendChild(a); chip("Restart", comecar);
     }
