@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atalaia Inteligência · Nenhum cliente sem resposta</title>
+<title>Atalaia Inteligência · Venda mais no WhatsApp com IA</title>
 <meta name="description" content="IA no WhatsApp de quem vende produtos: atende pelo seu catálogo, passa para o seu time o que precisa de gente e garante que nenhum cliente fique sem resposta, com tudo em número.">
 <meta name="theme-color" content="#1F2421">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -23,7 +23,7 @@
 <link rel="alternate" hreflang="x-default" href="https://atalaiainteligencia.com.br/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atalaia Inteligência">
-<meta property="og:title" content="Atalaia Inteligência · Nenhum cliente sem resposta">
+<meta property="og:title" content="Atalaia Inteligência · Venda mais no WhatsApp com IA">
 <meta property="og:description" content="IA no WhatsApp de quem vende produtos: atende pelo seu catálogo, passa para o seu time o que precisa de gente e garante que nenhum cliente fique sem resposta, com tudo em número.">
 <meta property="og:url" content="https://atalaiainteligencia.com.br/">
 <meta property="og:image" content="https://atalaiainteligencia.com.br/og.png">
@@ -31,7 +31,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Atalaia Inteligência · Nenhum cliente sem resposta">
+<meta name="twitter:title" content="Atalaia Inteligência · Venda mais no WhatsApp com IA">
 <meta name="twitter:description" content="IA no WhatsApp de quem vende produtos: atende pelo seu catálogo, passa para o seu time o que precisa de gente e garante que nenhum cliente fique sem resposta, com tudo em número.">
 <meta name="twitter:image" content="https://atalaiainteligencia.com.br/og.png">
 <style>
@@ -123,6 +123,8 @@ svg:has(.atalaia-brasa) { overflow: visible; }
 /* Celular: o botão de VENDA fica sempre à vista (o site anterior tinha "Começar" no topo; tirar seria regressão).
    Quem encolhe é o acesso do cliente, que vira ícone de 44 px com rótulo acessível. */
 .topo .btn .lg { display: none; }
+.topo .btn.so-largo { display: none; }
+@media (min-width: 600px) { .topo .btn.so-largo { display: inline-flex; } }
 .topo .btn.contorno { width: 44px; padding: 0; }
 .topo .btn.contorno .rot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 600px) { .topo .btn .lg { display: inline; } .topo .btn .sm { display: none; } .topo .btn.contorno { width: auto; padding: 0 16px; } .topo .btn.contorno .rot { position: static; width: auto; height: auto; clip-path: none; } }
@@ -150,6 +152,14 @@ svg:has(.atalaia-brasa) { overflow: visible; }
 @media (min-width: 1040px) and (min-aspect-ratio: 1/1) { .hero-txt { grid-template-columns: 1.25fr 1fr; align-items: end; } }
 
 /* palco: chat e fila, um causando o outro */
+.bv { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 24px; align-items: center; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--fio); border-radius: 24px; background: rgba(230,228,220,.03); }
+@media (min-width: 800px) { .bv { grid-template-columns: 1fr minmax(240px, 300px); gap: clamp(32px, 5vw, 80px); } }
+.bv h2 { font-size: var(--t3); margin-top: 14px; max-width: 18em; }
+.bv-txt p:not(.olho) { color: var(--fg2); margin-top: 14px; max-width: 34em; }
+.bv .gente b { color: var(--fg); }
+.bv-video { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.bv-video video { display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
+.bv-video figcaption { font-family: var(--mono); font-size: var(--t-1); color: var(--fg3); text-align: center; }
 .palco-wrap { container-type: inline-size; margin-top: clamp(36px, 5vw, 72px); }
 /* minmax(0,1fr): sem isso a coluna única cresce até o conteúdo mínimo (296 px) e em 290 px úteis
    (320 com barra de rolagem, ou 1280 com zoom de 400%) o chat e a fila eram cortados 22 px à direita */
@@ -599,6 +609,18 @@ button.diag-enviar { border: 0; cursor: pointer; font: inherit; font-weight: 650
 .plano .preco { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
 .plano .preco b { font-size: var(--t4); letter-spacing: -0.03em; line-height: 1; }
 .plano .preco .rs, .plano .preco .mes { color: var(--fg2); font-size: var(--t1); }
+.lanc { margin-top: clamp(20px, 2.4vw, 28px); display: inline-block; padding: 10px 16px; border: 1px solid var(--ouro); border-radius: 14px; color: var(--fg); }
+.lanc b { color: var(--ouro-claro); }
+.plano .de { margin-top: 8px; margin-bottom: -6px; color: var(--fg2); font-family: var(--mono); font-size: var(--t1); }
+.plano .de s { text-decoration-thickness: 3px; text-decoration-color: var(--ouro); }
+.zap-flut { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--ouro); color: var(--carvao); font-weight: 700; white-space: nowrap; font-size: var(--t0); text-decoration: none; box-shadow: 0 12px 32px -10px rgba(0,0,0,.55); transition: transform 220ms var(--ease), background 220ms; }
+.zap-flut.oculto { opacity: 0; visibility: hidden; transform: translateY(12px); pointer-events: none; transition: opacity 220ms, transform 220ms var(--ease), visibility 0s 220ms; }
+.zap-flut { transition: opacity 220ms, transform 220ms var(--ease), background 220ms, visibility 0s; }
+.zap-flut:hover { background: var(--ouro-claro); }
+.zap-flut:active { transform: scale(.97); }
+.zap-flut:focus-visible { outline: 3px solid var(--pedra); outline-offset: 3px; box-shadow: 0 0 0 6px var(--carvao); }
+.zap-flut svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .zap-flut { transition: none; } }
 .plano .anual { font-family: var(--mono); font-size: var(--t-1); color: var(--ouro-claro); }
 .inclui { margin-top: clamp(28px, 3vw, 40px); display: grid; gap: 10px 28px; list-style: none; }
 @media (min-width: 700px) { .inclui { grid-template-columns: 1fr 1fr; } }
@@ -1376,7 +1398,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
         </details>
       </nav>
       <a class="btn contorno" href="https://painel.atalaiainteligencia.com.br" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span class="rot">Área do cliente</span></a>
-      <a class="btn cheio" href="#diag"><span class="lg">Quero na minha empresa</span><span class="sm">Começar</span></a>
+      <a class="btn cheio so-largo" href="https://wa.me/553198314312?text=Falar%20com%20a%20equipe" target="_blank" rel="noopener">Falar com a equipe</a>
     </div>
   </div>
 </header>
@@ -1387,19 +1409,33 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
   <div class="miolo">
     <div class="hero-txt">
       <div>
-        <p class="olho">Atendimento com IA no WhatsApp</p>
-        <h1 class="rv-linhas" style="margin-top:18px">Nenhum cliente sem resposta. <em>E a prova, em número.</em></h1>
+        <p class="olho">Bem-vindo à Atalaia</p>
+        <h1 class="rv-linhas" style="margin-top:18px">Venda mais no WhatsApp <em>com IA.</em></h1>
       </div>
       <div>
-        <p class="grande">Robô que responde, qualquer um tem. A Atalaia cuida do que vem depois: se quem pegou a conversa some, a IA volta a falar com o cliente, o painel avisa quem pegou e o gestor, e você vê tudo em número.</p>
+        <p class="grande">Ela atende todos os seus clientes ao mesmo tempo e passa ao seu time quem está pronto para comprar.</p>
         <p class="pra-quem">Para empresas que vendem pelo WhatsApp e têm um time atendendo.</p>
         <div class="cta">
-          <a class="btn cheio" href="#diag">Ver se serve para a minha empresa</a>
+          <a class="btn cheio" href="https://wa.me/553198314312?text=Falar%20com%20a%20equipe" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>Falar com a equipe</a>
           <a class="texto" href="#demo">ou teste a conversa aqui embaixo</a>
         </div>
       </div>
     </div>
 
+    <div class="bv">
+      <div class="bv-txt">
+        <p class="olho">Que bom que você chegou</p>
+        <h2>Veja a nossa IA numa entrevista de emprego.</h2>
+        <p>Ela responde às perguntas que todo dono de empresa faz: quanto tempo leva para aprender, o que faz com desconto, quando passa o cliente para uma pessoa. E você vê o produto funcionando de verdade.</p>
+        <p class="gente"><b>Por trás da IA tem gente.</b> A equipe da Atalaia monta, acompanha e ajusta a IA da sua empresa. Quando quiser, é só chamar.</p>
+      </div>
+      <figure class="bv-video">
+        <video controls preload="none" playsinline width="720" height="1280" poster="video/entrevista-capa.jpg" aria-label="Vídeo: entrevista de emprego com a IA da Atalaia, 1 minuto e 22 segundos, com legenda">
+          <source src="video/entrevista.mp4" type="video/mp4">
+        </video>
+        <figcaption>1min22 · com legenda · empresa fictícia, produto real</figcaption>
+      </figure>
+    </div>
     <div class="palco-wrap" id="demo">
       <div class="palco">
         <div class="lado">
@@ -2084,24 +2120,26 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
     <p class="olho">Preços</p>
     <h2 class="rv-linhas" style="margin-top:16px">Você paga por conversa, não por atendente</h2>
     <p class="sub rv">O time inteiro entra sem custo por pessoa. Todas as faixas têm a mesma IA, o mesmo painel e a mesma montagem.</p>
+    <p class="lanc rv"><b>Preço de lançamento.</b> Quem assinar até 31/12/2026 fica 12 meses sem reajuste.</p>
     <div class="planos">
       <article class="plano rv">
         <h3>Entrada</h3>
         <p class="vol"><b>500</b> conversas por mês</p>
-        <p class="preco"><span class="rs">R$</span><b>2.900</b><span class="mes">/mês</span></p>
-        <p class="anual">R$ 2.465/mês no plano anual</p>
+        <p class="de">Era <s>R$ 2.900</s></p>
+        <p class="preco"><span class="rs">R$</span><b>1.500</b><span class="mes">/mês</span></p>
+        <p class="anual">R$ 1.275/mês no plano anual</p>
       </article>
       <article class="plano rv">
         <h3>Crescimento</h3>
-        <p class="vol"><b>2.500</b> conversas por mês</p>
-        <p class="preco"><span class="rs">R$</span><b>5.500</b><span class="mes">/mês</span></p>
-        <p class="anual">R$ 4.675/mês no plano anual</p>
+        <p class="vol"><b>1.400</b> conversas por mês</p>
+        <p class="preco"><span class="rs">R$</span><b>3.900</b><span class="mes">/mês</span></p>
+        <p class="anual">R$ 3.315/mês no plano anual</p>
       </article>
       <article class="plano rv">
         <h3>Escala</h3>
-        <p class="vol">Acima de <b>2.500</b> conversas por mês ou várias unidades</p>
+        <p class="vol">Acima de <b>1.400</b> conversas por mês ou várias unidades</p>
         <p class="preco consulta"><b>Sob consulta</b></p>
-        <p class="anual"><a href="#diag">Fale com a gente</a></p>
+        <p class="anual">Montada com você. <a href="https://wa.me/553198314312?text=Falar%20com%20a%20equipe" target="_blank" rel="noopener">Fale com a equipe</a></p>
       </article>
     </div>
     <ul class="inclui rv">
@@ -2114,8 +2152,8 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
       <li>Ligação pelo WhatsApp incluída, ativada quando a sua conta atingir o nível exigido pela Meta</li>
     </ul>
     <div class="regras rv">
-      <p><b>Passou da faixa?</b> Cada conversa a mais custa R$ 3. Na Entrada, você nunca paga mais do que a Crescimento. Na Crescimento, passou de 2.500 conversas no mês, a gente chama você para conversar sobre a Escala antes de cobrar excedente.</p>
-      <p><b>Mensal sem fidelidade.</b> O anual tem 15% de desconto, com contrato de 12 meses.</p>
+      <p><b>Passou da faixa?</b> Cada conversa a mais custa R$ 3. Na Entrada, você nunca paga mais do que a Crescimento. Na Crescimento, passou de 1.400 conversas no mês, a gente chama você para conversar sobre a Escala antes de cobrar excedente.</p>
+      <p><b>Mensal sem fidelidade.</b> O anual tem 15% de desconto, com contrato de 12 meses. A partir do 13º mês, o valor é reajustado uma vez por ano pelo IPCA.</p>
       <p><b>O número é seu,</b> na sua conta do Meta Business. As tarifas do WhatsApp a Meta cobra direto de você; a Atalaia não cobra nada em cima.</p>
       <p><b>Quer a gente junto de perto?</b> Implantação assistida, com treinamento e acompanhamento do seu time: R$ 5 mil, opcional.</p>
     </div>
@@ -2132,7 +2170,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
       <details class="rv"><summary>Qual a diferença para as grandes plataformas de atendimento?</summary><p>Nelas, em geral, você paga por atendente, configura os prazos e monta os relatórios. Aqui vem pronto, o time é ilimitado e a gente monta a IA com o seu catálogo.</p></details>
       <details class="rv"><summary>O número de WhatsApp é meu?</summary><p>Sim. Ele fica na sua conta do Meta Business, e as tarifas do WhatsApp a Meta cobra direto de você. A Atalaia não cobra nada em cima.</p></details>
       <details class="rv"><summary>Como a conversa é contada?</summary><p>Cada cliente que fala com você conta uma vez por dia. Se ele voltar no dia seguinte, conta de novo.</p></details>
-      <details class="rv"><summary>E se eu passar da minha faixa?</summary><p>Cada conversa a mais custa R$ 3. Na Entrada, você nunca paga mais do que a Crescimento. Na Crescimento, passou de 2.500 conversas no mês, a gente chama você para conversar sobre a Escala antes de cobrar excedente.</p></details>
+      <details class="rv"><summary>E se eu passar da minha faixa?</summary><p>Cada conversa a mais custa R$ 3. Na Entrada, você nunca paga mais do que a Crescimento. Na Crescimento, passou de 1.400 conversas no mês, a gente chama você para conversar sobre a Escala antes de cobrar excedente.</p></details>
       <details class="rv"><summary>A IA passa preço para o cliente?</summary><p>Você decide. Sem o seu sistema de gestão conectado, ela não fala preço: o orçamento sai do seu time. Com o sistema conectado, serviço orçado à parte, ela consulta a sua tabela e pode montar o orçamento. Em nenhum caso ela inventa preço, prazo ou estoque.</p></details>
       <details class="rv"><summary>Dá para mudar o que a IA fala depois que ela entra no ar?</summary><p>Dá, e está incluso na assinatura. Promoções, campanhas, produtos novos e correções: você pede e a gente atualiza a IA em até 2 dias úteis.</p></details>
       <details class="rv"><summary>Tem fidelidade?</summary><p>No mensal, não. O anual tem 15% de desconto e contrato de 12 meses.</p></details>
@@ -2165,6 +2203,27 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
     </div>
   </div>
 </section>
+<a class="zap-flut" href="https://wa.me/553198314312?text=Falar%20com%20a%20equipe" target="_blank" rel="noopener" aria-label="Falar com a equipe da Atalaia no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Falar com a equipe</span></a>
+<script>
+/* O botão flutuante só aparece quando o botão do topo sai da tela, para não ter dois iguais à vista. */
+(function () {
+  var f = document.querySelector('.zap-flut'), alvo = document.querySelector('.hero .cta');
+  if (!f || !alvo || !('IntersectionObserver' in window)) return;
+  function mostra(sim) { f.classList.toggle('oculto', !sim); if (sim) { f.removeAttribute('aria-hidden'); f.removeAttribute('tabindex'); } else { f.setAttribute('aria-hidden', 'true'); f.setAttribute('tabindex', '-1'); } }
+  mostra(false);
+  /* Recolhe ao rolar para baixo (para não cobrir o texto que a pessoa está lendo) e volta ao rolar para cima. */
+  var foraDoTopo = false, descendo = false, ultimoY = window.scrollY, pedido = false;
+  function atualiza() { mostra(foraDoTopo && !descendo); }
+  window.addEventListener('scroll', function () {
+    if (pedido) return; pedido = true;
+    requestAnimationFrame(function () {
+      pedido = false; var y = window.scrollY, dy = y - ultimoY;
+      if (Math.abs(dy) > 6) { descendo = dy > 0; ultimoY = y; atualiza(); }
+    });
+  }, { passive: true });
+  new IntersectionObserver(function (es) { foraDoTopo = !es[0].isIntersecting; atualiza(); }).observe(alvo);
+})();
+</script>
 </main>
 
 <footer>
@@ -2635,7 +2694,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
     chipsEl.innerHTML = "";
     ids.forEach(function (id) { chip(NOS[id].pergunta, function () { escolher(id); }); });
     if (fim) {
-      var a = document.createElement("a"); a.className = "chip link"; a.href = "#diag"; a.textContent = "Quero na minha empresa";
+      var a = document.createElement("a"); a.className = "chip link"; a.href = "https://wa.me/553198314312?text=Falar%20com%20a%20equipe"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Falar com a equipe";
       a.addEventListener("click", function () { podeRolar = false; });   /* quem está saindo pro diagnóstico não é puxado de volta */
       chipsEl.appendChild(a); chip("Recomeçar", comecar);
     }
