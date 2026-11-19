@@ -144,6 +144,14 @@ svg:has(.atalaia-brasa) { overflow: visible; }
 @media (min-width: 1040px) and (min-aspect-ratio: 1/1) { .hero-txt { grid-template-columns: 1.25fr 1fr; align-items: end; } }
 
 /* palco: chat e fila, um causando o outro */
+.bv { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 24px; align-items: center; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--fio); border-radius: 24px; background: rgba(230,228,220,.03); }
+@media (min-width: 800px) { .bv { grid-template-columns: 1fr minmax(240px, 300px); gap: clamp(32px, 5vw, 80px); } }
+.bv h2 { font-size: var(--t3); margin-top: 14px; max-width: 18em; }
+.bv-txt p:not(.olho) { color: var(--fg2); margin-top: 14px; max-width: 34em; }
+.bv .gente b { color: var(--fg); }
+.bv-video { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.bv-video video { display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #000; }
+.bv-video figcaption { font-family: var(--mono); font-size: var(--t-1); color: var(--fg3); text-align: center; }
 .palco-wrap { container-type: inline-size; margin-top: clamp(36px, 5vw, 72px); }
 /* minmax(0,1fr): sem isso a coluna única cresce até o conteúdo mínimo (296 px) e em 290 px úteis
    (320 com barra de rolagem, ou 1280 com zoom de 400%) o chat e a fila eram cortados 22 px à direita */
@@ -1342,7 +1350,7 @@ footer .legal { color: #949A93; font-size: var(--t-1); border-top: 1px solid rgb
   <div class="miolo">
     <div class="hero-txt">
       <div>
-        <p class="olho">Atendimento com IA no WhatsApp</p>
+        <p class="olho">Bem-vindo à Atalaia</p>
         <h1 class="rv-linhas" style="margin-top:18px">Venda mais no WhatsApp <em>com IA.</em></h1>
       </div>
       <div>
@@ -1355,6 +1363,20 @@ footer .legal { color: #949A93; font-size: var(--t-1); border-top: 1px solid rgb
       </div>
     </div>
 
+    <div class="bv">
+      <div class="bv-txt">
+        <p class="olho">Que bom que você chegou</p>
+        <h2>Veja a nossa IA numa entrevista de emprego.</h2>
+        <p>Ela responde às perguntas que todo dono de empresa faz: quanto tempo leva para aprender, o que faz com desconto, quando passa o cliente para uma pessoa. E você vê o produto funcionando de verdade.</p>
+        <p class="gente"><b>Por trás da IA tem gente.</b> A equipe da Atalaia monta, acompanha e ajusta a IA da sua empresa. Quando quiser, é só chamar.</p>
+      </div>
+      <figure class="bv-video">
+        <video controls preload="none" playsinline width="720" height="1280" poster="video/entrevista-capa.jpg" aria-label="Vídeo: entrevista de emprego com a IA da Atalaia, 1 minuto e 22 segundos, com legenda">
+          <source src="video/entrevista.mp4" type="video/mp4">
+        </video>
+        <figcaption>1min22 · com legenda · empresa fictícia, produto real</figcaption>
+      </figure>
+    </div>
     <div class="palco-wrap" id="demo">
       <div class="palco">
         <div class="lado">
@@ -2072,7 +2094,7 @@ footer .legal { color: #949A93; font-size: var(--t-1); border-top: 1px solid rgb
     </ul>
     <div class="regras rv">
       <p><b>Passou da faixa?</b> Cada conversa a mais custa R$ 3. Na Entrada, você nunca paga mais do que a Crescimento. Na Crescimento, passou de 1.400 conversas no mês, a gente chama você para conversar sobre a Escala antes de cobrar excedente.</p>
-      <p><b>Mensal sem fidelidade.</b> O anual tem 15% de desconto, com contrato de 12 meses.</p>
+      <p><b>Mensal sem fidelidade.</b> O anual tem 15% de desconto, com contrato de 12 meses. A partir do 13º mês, o valor é reajustado uma vez por ano pelo IPCA.</p>
       <p><b>O número é seu,</b> na sua conta do Meta Business. As tarifas do WhatsApp a Meta cobra direto de você; a Atalaia não cobra nada em cima.</p>
       <p><b>Quer a gente junto de perto?</b> Implantação assistida, com treinamento e acompanhamento do seu time: R$ 5 mil, opcional.</p>
     </div>
