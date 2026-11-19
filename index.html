@@ -603,8 +603,8 @@ button.diag-enviar { border: 0; cursor: pointer; font: inherit; font-weight: 650
 .plano .preco .rs, .plano .preco .mes { color: var(--fg2); font-size: var(--t1); }
 .lanc { margin-top: clamp(20px, 2.4vw, 28px); display: inline-block; padding: 10px 16px; border: 1px solid var(--ouro); border-radius: 14px; color: var(--fg); }
 .lanc b { color: var(--ouro-claro); }
-.plano .de { margin-top: 8px; margin-bottom: -6px; color: var(--fg2); font-family: var(--mono); font-size: var(--t-1); }
-.plano .de s { text-decoration-thickness: 2px; }
+.plano .de { margin-top: 8px; margin-bottom: -6px; color: var(--fg2); font-family: var(--mono); font-size: var(--t1); }
+.plano .de s { text-decoration-thickness: 3px; text-decoration-color: var(--ouro); }
 .zap-flut { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--ouro); color: var(--carvao); font-weight: 700; white-space: nowrap; font-size: var(--t0); text-decoration: none; box-shadow: 0 12px 32px -10px rgba(0,0,0,.55); transition: transform 220ms var(--ease), background 220ms; }
 .zap-flut.oculto { opacity: 0; visibility: hidden; transform: translateY(12px); pointer-events: none; transition: opacity 220ms, transform 220ms var(--ease), visibility 0s 220ms; }
 .zap-flut { transition: opacity 220ms, transform 220ms var(--ease), background 220ms, visibility 0s; }
@@ -2152,7 +2152,17 @@ footer .legal { color: #949A93; font-size: var(--t-1); border-top: 1px solid rgb
   if (!f || !alvo || !('IntersectionObserver' in window)) return;
   function mostra(sim) { f.classList.toggle('oculto', !sim); if (sim) { f.removeAttribute('aria-hidden'); f.removeAttribute('tabindex'); } else { f.setAttribute('aria-hidden', 'true'); f.setAttribute('tabindex', '-1'); } }
   mostra(false);
-  new IntersectionObserver(function (es) { mostra(!es[0].isIntersecting); }).observe(alvo);
+  /* Recolhe ao rolar para baixo (para não cobrir o texto que a pessoa está lendo) e volta ao rolar para cima. */
+  var foraDoTopo = false, descendo = false, ultimoY = window.scrollY, pedido = false;
+  function atualiza() { mostra(foraDoTopo && !descendo); }
+  window.addEventListener('scroll', function () {
+    if (pedido) return; pedido = true;
+    requestAnimationFrame(function () {
+      pedido = false; var y = window.scrollY, dy = y - ultimoY;
+      if (Math.abs(dy) > 6) { descendo = dy > 0; ultimoY = y; atualiza(); }
+    });
+  }, { passive: true });
+  new IntersectionObserver(function (es) { foraDoTopo = !es[0].isIntersecting; atualiza(); }).observe(alvo);
 })();
 </script>
 </main>
