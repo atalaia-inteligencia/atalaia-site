@@ -1359,6 +1359,16 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
 .topo .idioma-menu a[aria-current="true"] { opacity: 1; text-decoration: none; background: color-mix(in srgb, currentColor 10%, transparent); }
 .topo .idioma-menu a[aria-current="true"]::after { font-weight: 600; }
 @media (min-width: 700px) { .topo .idioma-topo { display: block; } .idioma-rodape { display: none; } }
+.mesa-mais { margin-top: 18px; }
+.mesa-mais > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--m-tx, inherit); padding: 10px 0; list-style: none; }
+.mesa-mais > summary::-webkit-details-marker { display: none; }
+.mesa-mais > summary::before { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .2s; }
+.mesa-mais[open] > summary::before { transform: rotate(45deg); }
+.impl .etapa { grid-template-columns: 1fr !important; position: static; transform: none !important; }
+.impl .impl-lista { grid-template-rows: none; gap: 12px; }
+.impl .impl-lista::after { display: none; }
+@media (min-width: 820px) { .impl .impl-lista { grid-template-columns: 1fr 1fr; } }
+.impl .etapa h3 { font-size: var(--t2); }
 </style>
 </head>
 <body>
@@ -1492,10 +1502,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
     <p class="sub rv">Personne ne vous dit combien sont restés en attente, ni pendant combien de temps. Le client ne se plaint pas : il repose la question, attend et achète ailleurs.</p>
     <div class="duas">
       <div class="trilho">
-        <div class="marco rv"><span class="q" aria-hidden="true">?</span><p><b>Combien de clients sont restés en attente</b> après que le bot a transmis la conversation à l’équipe.</p></div>
-        <div class="marco rv"><span class="q" aria-hidden="true">?</span><p><b>Pendant combien de temps</b> chacun est resté sans réponse, et à quelle heure de la journée cela arrive le plus.</p></div>
-        <div class="marco rv"><span class="q" aria-hidden="true">?</span><p><b>Qui a pris la conversation puis l’a lâchée</b>, et ce qu’il est advenu du client ensuite.</p></div>
-        <p class="resposta rv">Avec Atalaia, les trois réponses sont dans le tableau de bord, sans rien configurer.</p>
+        <p class="resposta rv">Avec Atalaia, le tableau de bord montre qui a attendu, combien de temps, et qui a lâché la conversation, sans rien configurer.</p>
       </div>
       <aside class="sem rv" aria-label="Un après-midi ordinaire, sans Atalaia">
         <h3>Un après-midi ordinaire, sans Atalaia</h3>
@@ -1510,185 +1517,8 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
   </div>
 </section>
 
-<div id="como-cena">
-<section class="v2 noite" id="como" data-tema="noite" aria-labelledby="v2-titulo">
-  <div class="miolo">
-    <header class="v2-cab">
-      <p class="olho">Comment ça marche</p>
-      <h2 id="v2-titulo">L’IA répond, l’équipe prend le relais et personne ne reste sans réponse</h2>
-      <p class="v2-sub">D’un côté, le WhatsApp de votre client. De l’autre, le tableau de bord de votre équipe. Les deux au même instant.</p>
-    </header>
-    <ol class="v2-sr">
-      <li>14:02. Marcos, de Serra Preta Peças, demande le KT‑4410 sur WhatsApp. L’IA répond en quelques secondes qu’elle le propose et demande le CNPJ et l’e‑mail ; la fiche se remplit avec Pièce KT‑4410 et Quantité 2.</li>
-      <li>14:05. Marcos envoie le CNPJ et l’e‑mail. L’IA les note, passe le dossier au service commercial, tout est prêt, et la conversation arrive dans la File d’attente avec le statut En attente d’un agent.</li>
-      <li>14:06. Bruno Sales prend la conversation en charge ; elle quitte la File d’attente et passe En cours de traitement chez lui. Il écrit : Bonjour Marcos ! C’est Bruno, je vous envoie le devis tout de suite.</li>
-      <li>14:20. Marcos demande : Bruno, pouvez-vous me l’envoyer encore aujourd’hui ? Personne ne répond. L’horloge tourne jusqu’à 14:35 et l’alerte attend depuis 15 min monte en intensité. Les 15 minutes comptent pendant les heures ouvrées ; en dehors, l’IA intervient immédiatement.</li>
-      <li>14:35. L’IA revient sans retirer la conversation à Bruno. Le tableau de bord affiche : L’IA répond au client depuis 14:35, car Bruno n’a pas répondu. Marcos reçoit : Bonjour Marcos ! J’ai noté que vous en avez besoin pour aujourd’hui. Quelqu’un de notre service commercial va confirmer et vous répondra dès que possible. Le tableau de bord prévient Bruno, puis la responsable Helena Prado.</li>
-      <li>15:35. Une heure ouvrée sans Bruno : la conversation retourne dans la File d’attente marquée « Bruno a lâché », et Camila Duarte la prend en charge et répond. Le compteur « L’IA a retenu le client » passe de 13 à 14.</li>
-    </ol>
 
-    <div class="v2-filme">
-      <div class="v2-hud">
-        <ol class="v2-caps" aria-label="Chapitres de la scène">
-          <li><button type="button" class="v2-cap" data-i="0" aria-label="01, L’IA répond, 14:02 : aller au chapitre"><span class="v2-cap-n">01</span><span class="v2-cap-t">L’IA répond</span><span class="v2-cap-h">14:02</span><span class="v2-cap-barra"><i></i></span></button></li>
-          <li><button type="button" class="v2-cap" data-i="1" aria-label="02, L’équipe prend le relais, 14:06 : aller au chapitre"><span class="v2-cap-n">02</span><span class="v2-cap-t">L’équipe prend le relais</span><span class="v2-cap-h">14:06</span><span class="v2-cap-barra"><i></i></span></button></li>
-          <li><button type="button" class="v2-cap" data-i="2" aria-label="03, Silence, 14:20 : aller au chapitre"><span class="v2-cap-n">03</span><span class="v2-cap-t">Silence</span><span class="v2-cap-h">14:20</span><span class="v2-cap-barra"><i></i></span></button></li>
-          <li><button type="button" class="v2-cap" data-i="3" aria-label="04, L’IA revient, 14:35 : aller au chapitre"><span class="v2-cap-n">04</span><span class="v2-cap-t">L’IA revient</span><span class="v2-cap-h">14:35</span><span class="v2-cap-barra"><i></i></span></button></li>
-        </ol>
-        <p class="v2-legenda" aria-hidden="true"></p>
-      </div>
-
-      <div class="v2-palco" aria-hidden="true">
-        <div class="v2-clarao"></div>
-        <p class="v2-rot v2-rot-cel">WhatsApp de Marcos (client)</p>
-        <p class="v2-rot v2-rot-painel">Tableau de bord de votre équipe</p>
-
-        <div class="v2-cel">
-          <div class="v2-cel-tela">
-            <div class="v2-cel-status"><span data-hora>14:02</span><svg width="46" height="12" viewBox="0 0 46 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 10v-1M6 10V7M10 10V5M14 10V3"/><path d="M20 5.5a7 7 0 0 1 9 0M22.2 8a3.6 3.6 0 0 1 4.6 0"/><rect x="33" y="2.5" width="11" height="7" rx="2"/></svg></div>
-            <div class="v2-wa-topo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="v2-wa-av">VE</span><span class="v2-wa-nome"><b>Votre Entreprise</b><small data-digita>Compte professionnel</small></span></div>
-            <div class="v2-wa-chat">
-              <div class="v2-trilho">
-                <p class="v2-wa-dia">Aujourd’hui</p>
-                <div class="v2-wa-msg is-eu" data-em="m1"><p>Bonjour ! Avez-vous le KT‑4410 ? J’en ai besoin de 2.</p><span class="v2-wa-meta">14:02<span class="v2-cks"><svg class="v2-ck" width="16" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6.5-7.5"/><path d="M7.5 8.6l.6.4 6.9-7.5"/></svg></span></span></div>
-                <div class="v2-wa-msg" data-em="e2"><p>Oui, nous le proposons : le KT‑4410 est le kit d’étanchéité de la gamme KT. Pouvez-vous m’envoyer votre CNPJ et votre e‑mail pour le devis ?</p><span class="v2-wa-meta">14:02</span></div>
-                <div class="v2-wa-msg is-eu" data-em="m3"><p>CNPJ 00.000.000/0001‑00 · achats@<wbr>monentreprise.com.br</p><span class="v2-wa-meta">14:05<span class="v2-cks"><svg class="v2-ck" width="16" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6.5-7.5"/><path d="M7.5 8.6l.6.4 6.9-7.5"/></svg></span></span></div>
-                <div class="v2-wa-msg" data-em="e4"><p>C’est noté ! J’ai transmis le dossier à notre service commercial, tout est prêt.</p><span class="v2-wa-meta">14:05</span></div>
-                <div class="v2-wa-msg" data-em="e5"><p>Bonjour Marcos ! C’est Bruno, je vous envoie le devis tout de suite.</p><span class="v2-wa-meta">14:06</span></div>
-                <div class="v2-wa-msg is-eu" data-em="m6"><p>Bruno, pouvez-vous me l’envoyer encore aujourd’hui ?</p><span class="v2-wa-meta">14:20<span class="v2-visto">vu</span><span class="v2-cks"><svg class="v2-ck" width="16" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6.5-7.5"/><path d="M7.5 8.6l.6.4 6.9-7.5"/></svg><svg class="v2-ck v2-ck-visto" width="16" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6.5-7.5"/><path d="M7.5 8.6l.6.4 6.9-7.5"/></svg></span></span></div>
-                <div class="v2-wa-msg" data-em="chega"><p>Bonjour Marcos ! J’ai noté que vous en avez besoin pour aujourd’hui. Quelqu’un de notre service commercial va confirmer et vous répondra dès que possible.</p><span class="v2-wa-meta">14:35</span><span class="v2-brilho"></span></div>
-                <div class="v2-wa-msg" data-em="e8"><p>Bonjour Marcos ! C’est Camila, du service commercial. J’ai repris votre devis du KT‑4410 et je vous réponds ici.</p><span class="v2-wa-meta">15:35</span></div>
-              </div>
-            </div>
-            <div class="v2-wa-compor"><span class="v2-wa-campo">Message</span><span class="v2-wa-mic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div>
-          </div>
-        </div>
-
-        <div class="v2-fio">
-          <div class="v2-fio-linha"><span class="v2-fio-base"></span><span class="v2-fio-quente"></span><span class="v2-fio-luz"></span></div>
-          <span class="v2-porto v2-porto-a"><span class="v2-onda"></span></span>
-          <span class="v2-porto v2-porto-b"><span class="v2-onda"></span></span>
-          <div class="v2-carro"><span class="v2-brasa"><span class="v2-brasa-halo"></span><span class="v2-brasa-nucleo"></span><span class="v2-brasa-quente"></span></span></div>
-          <div class="v2-relogio"><span class="v2-relogio-h" data-hora>14:20</span><span class="v2-relogio-s" data-sil>0 min sans réponse</span></div>
-          <div class="v2-hora-fio" data-hora>14:02</div>
-          <p class="v2-nota">15 min d’heures ouvrées. En dehors, l’IA intervient immédiatement.</p>
-        </div>
-
-        <div class="v2-painel">
-          <div class="v2-p-topo"><span class="v2-p-logo">VE</span><b>Conversations</b><span class="v2-p-quem">dans le tableau de bord : Helena Prado</span><span class="v2-av-hp">HP</span></div>
-          <div class="v2-p-corpo">
-            <div class="v2-p-rail"><span class="is-on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h4.5l1 2h5l1-2H20"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span></div>
-            <div class="v2-p-conv">
-              <div class="v2-p-cab">
-                <span class="v2-av">MP</span>
-                <div class="v2-p-id"><b>Marcos · Serra Preta Peças</b><small>(31) 90000‑0011 · via WhatsApp officiel</small></div>
-                <div class="v2-p-chips">
-                  <span class="v2-chip is-neutro" data-estado>Nouveau client</span>
-                  <span class="v2-espera"><span class="v2-chip v2-espera-ouro" data-espera>attend depuis 0 min</span><span class="v2-chip v2-espera-queimado" data-espera>attend depuis 0 min</span></span>
-                </div>
-                <div class="v2-p-dono"><em>Assigné</em><span class="v2-dono-av is-ia" data-dono-av>IA</span><span class="v2-dono-nome" data-dono>personne pour l’instant · l’IA répond</span></div>
-              </div>
-              <div class="v2-p-baixo">
-                <div class="v2-p-ficha">
-                  <span class="v2-ficha-rot">Fiche</span>
-                  <span class="v2-fi" data-fi="fi12">Pièce <b>KT‑4410</b></span>
-                  <span class="v2-fi" data-fi="fi12">Quantité <b>2</b></span>
-                  <span class="v2-fi" data-fi="fi34">CNPJ <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
-                  <span class="v2-fi" data-fi="fi34">E‑mail <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
-                </div>
-                <div class="v2-p-chat">
-                  <div class="v2-trilho">
-                    <div class="v2-pm" data-em="p1"><small>Marcos · Serra Preta Peças · <i>14:02</i></small>Bonjour ! Avez-vous le KT‑4410 ? J’en ai besoin de 2.</div>
-                    <div class="v2-pm is-ia" data-em="p2"><small>Assistant Votre Entreprise · <i>14:02</i></small>Oui, nous le proposons : le KT‑4410 est le kit d’étanchéité de la gamme KT. Pouvez-vous m’envoyer votre CNPJ et votre e‑mail pour le devis ?</div>
-                    <div class="v2-pm" data-em="p3"><small>Marcos · Serra Preta Peças · <i>14:05</i></small>CNPJ 00.000.000/0001‑00 · achats@<wbr>monentreprise.com.br</div>
-                    <div class="v2-pm is-ia" data-em="p4"><small>Assistant Votre Entreprise · <i>14:05</i></small>C’est noté ! J’ai transmis le dossier à notre service commercial, tout est prêt.</div>
-                    <p class="v2-pill" data-em="p4f"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>En attente d’un agent · la file d’attente a été prévenue</p>
-                    <p class="v2-pill" data-em="s2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 11.5-4"/><path d="M15.5 17.5l2.5 2.5 4.5-5"/></svg>Bruno Sales a pris en charge · 14:06</p>
-                    <div class="v2-pm is-time" data-em="p5"><small>Bruno Sales · <i>14:06</i></small>Bonjour Marcos ! C’est Bruno, je vous envoie le devis tout de suite.</div>
-                    <div class="v2-pm" data-em="p6"><small>Marcos · Serra Preta Peças · <i>14:20</i></small>Bruno, pouvez-vous me l’envoyer encore aujourd’hui ?</div>
-                    <div class="v2-pm is-ia" data-em="p7"><small>Assistant Votre Entreprise · <i>14:35</i></small>Bonjour Marcos ! J’ai noté que vous en avez besoin pour aujourd’hui. Quelqu’un de notre service commercial va confirmer et vous répondra dès que possible.</div>
-                    <p class="v2-pill" data-em="h1535">15:35 · Bruno a lâché · retour dans la File d’attente</p>
-                    <p class="v2-pill" data-em="s8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 11.5-4"/><path d="M15.5 17.5l2.5 2.5 4.5-5"/></svg>Camila Duarte a pris en charge · 15:35</p>
-                    <div class="v2-pm is-time" data-em="p8"><small>Camila Duarte · <i>15:35</i></small>Bonjour Marcos ! C’est Camila, du service commercial. J’ai repris votre devis du KT‑4410 et je vous réponds ici.</div>
-                  </div>
-                  <div class="v2-digitando"><i></i><i></i><i></i><span data-digita-p>Assistant en train d’écrire</span></div>
-                </div>
-                <div class="v2-faixa"><span class="v2-brilho"></span><b>L’IA répond au client depuis 14:35, car Bruno n’a pas répondu.</b><p><span>Prise en charge par <strong>Bruno Sales</strong>. Seule la personne qui l’a prise répond.</span><span class="v2-faixa-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 11.5-4"/><path d="M15.5 17.5l2.5 2.5 4.5-5"/></svg>Reprendre à la place de Bruno</span></p></div>
-              </div>
-              <div class="v2-p-rodape">
-                <div class="v2-avisos">
-                  <span class="v2-aviso"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Alerte pour <b>Bruno Sales</b> <small>dans le tableau de bord</small></span></span>
-                  <span class="v2-aviso"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Alerte pour <b>Helena Prado</b> <small>responsable</small></span></span>
-                </div>
-                <span class="v2-segurou">L’IA a retenu le client <span class="v2-cont"><span>13</span><span>14</span></span></span>
-              </div>
-              <div class="v2-faixa v2-faixa-cel"><span class="v2-brilho"></span><b>L’IA répond au client depuis 14:35, car Bruno n’a pas répondu.</b><p><span>Prise en charge par <strong>Bruno Sales</strong>. Seule la personne qui l’a prise répond.</span><span class="v2-faixa-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 11.5-4"/><path d="M15.5 17.5l2.5 2.5 4.5-5"/></svg>Reprendre à la place de Bruno</span></p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <ol class="v2-quadros" aria-hidden="true">
-      <li class="v2-q">
-        <p class="v2-q-cab"><span class="n">01</span>L’IA répond<span class="h">14:02 · 14:05</span></p>
-        <p class="v2-q-rot">WhatsApp de Marcos (client)</p>
-        <div class="v2-q-cel"><div class="v2-wa-msg is-eu"><p>Bonjour ! Avez-vous le KT‑4410 ? J’en ai besoin de 2.</p><span class="v2-wa-meta">14:02<span class="v2-cks"><svg class="v2-ck" width="16" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6.5-7.5"/><path d="M7.5 8.6l.6.4 6.9-7.5"/></svg></span></span></div><div class="v2-wa-msg"><p>Oui, nous le proposons : le KT‑4410 est le kit d’étanchéité de la gamme KT. Pouvez-vous m’envoyer votre CNPJ et votre e‑mail pour le devis ?</p><span class="v2-wa-meta">14:02</span></div><div class="v2-wa-msg is-eu"><p>CNPJ 00.000.000/0001‑00 · achats@<wbr>monentreprise.com.br</p><span class="v2-wa-meta">14:05<span class="v2-cks"><svg class="v2-ck" width="16" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6.5-7.5"/><path d="M7.5 8.6l.6.4 6.9-7.5"/></svg></span></span></div><div class="v2-wa-msg"><p>C’est noté ! J’ai transmis le dossier à notre service commercial, tout est prêt.</p><span class="v2-wa-meta">14:05</span></div></div>
-        <p class="v2-q-fio">chaque message arrive de l’autre côté immédiatement</p>
-        <p class="v2-q-rot">Tableau de bord de votre équipe</p>
-        <div class="v2-q-painel">
-          <div class="v2-q-linha"><span class="v2-chip is-ouro">En attente d’un agent</span></div>
-          <div class="v2-q-linha"><span class="v2-fi">Pièce <b>KT‑4410</b></span><span class="v2-fi">Quantité <b>2</b></span><span class="v2-fi">CNPJ <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="v2-fi">E‑mail <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></div>
-          <p class="v2-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>En attente d’un agent · la file d’attente a été prévenue</p>
-        </div>
-      </li>
-      <li class="v2-q">
-        <p class="v2-q-cab"><span class="n">02</span>L’équipe prend le relais<span class="h">14:06</span></p>
-        <p class="v2-q-rot">Tableau de bord de votre équipe</p>
-        <div class="v2-q-painel">
-          <div class="v2-q-linha"><span class="v2-chip is-neutro">En cours de traitement</span><span>Assigné <b>Bruno Sales</b></span></div>
-          <p class="v2-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 11.5-4"/><path d="M15.5 17.5l2.5 2.5 4.5-5"/></svg>Bruno Sales a pris en charge · 14:06</p>
-          <div class="v2-pm is-time"><small>Bruno Sales · <i>14:06</i></small>Bonjour Marcos ! C’est Bruno, je vous envoie le devis tout de suite.</div>
-        </div>
-        <p class="v2-q-fio">le message traverse</p>
-        <p class="v2-q-rot">WhatsApp de Marcos (client)</p>
-        <div class="v2-q-cel"><div class="v2-wa-msg"><p>Bonjour Marcos ! C’est Bruno, je vous envoie le devis tout de suite.</p><span class="v2-wa-meta">14:06</span></div></div>
-      </li>
-      <li class="v2-q">
-        <p class="v2-q-cab"><span class="n">03</span>Silence<span class="h">14:20 · 14:35</span></p>
-        <p class="v2-q-rot">WhatsApp de Marcos (client)</p>
-        <div class="v2-q-cel"><div class="v2-wa-msg is-eu"><p>Bruno, pouvez-vous me l’envoyer encore aujourd’hui ?</p><span class="v2-wa-meta">14:20<span class="v2-visto">vu</span><span class="v2-cks"><svg class="v2-ck" width="16" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6.5-7.5"/><path d="M7.5 8.6l.6.4 6.9-7.5"/></svg><svg class="v2-ck v2-ck-visto" width="16" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6.5-7.5"/><path d="M7.5 8.6l.6.4 6.9-7.5"/></svg></span></span></div></div>
-        <p class="v2-q-fio is-quente">14:20 → 14:35 · 15 min sans réponse</p>
-        <p class="v2-q-rot">Tableau de bord de votre équipe</p>
-        <div class="v2-q-painel">
-          <div class="v2-q-linha"><span class="v2-chip is-neutro">En cours de traitement</span><span class="v2-chip v2-espera-queimado" style="opacity:1;font-family:var(--mono)">attend depuis 15 min</span></div>
-          <div class="v2-q-linha"><span>Assigné <b>Bruno Sales</b></span></div>
-          <div class="v2-pm"><small>Marcos · Serra Preta Peças · <i>14:20</i></small>Bruno, pouvez-vous me l’envoyer encore aujourd’hui ?</div>
-          <p class="v2-q-linha"><span>Les 15 min comptent pendant les heures ouvrées. En dehors, l’IA intervient immédiatement.</span></p>
-        </div>
-      </li>
-      <li class="v2-q">
-        <p class="v2-q-cab"><span class="n">04</span>L’IA revient<span class="h">14:35 · 15:35</span></p>
-        <p class="v2-q-rot">Tableau de bord de votre équipe</p>
-        <div class="v2-q-painel">
-          <div class="v2-faixa"><b>L’IA répond au client depuis 14:35, car Bruno n’a pas répondu.</b><p><span>Prise en charge par <strong>Bruno Sales</strong>. Seule la personne qui l’a prise répond.</span><span class="v2-faixa-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 11.5-4"/><path d="M15.5 17.5l2.5 2.5 4.5-5"/></svg>Reprendre à la place de Bruno</span></p></div>
-          <div class="v2-pm is-ia"><small>Assistant Votre Entreprise · <i>14:35</i></small>Bonjour Marcos ! J’ai noté que vous en avez besoin pour aujourd’hui. Quelqu’un de notre service commercial va confirmer et vous répondra dès que possible.</div>
-          <p class="v2-q-linha v2-q-aviso"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Alerte pour <b>Bruno Sales</b>, puis pour <b>Helena Prado</b>, responsable</span></p>
-        </div>
-        <p class="v2-q-fio">la réponse de l’IA arrive sur le WhatsApp de Marcos immédiatement</p>
-        <p class="v2-q-rot">WhatsApp de Marcos (client)</p>
-        <div class="v2-q-cel"><div class="v2-wa-msg"><p>Bonjour Marcos ! J’ai noté que vous en avez besoin pour aujourd’hui. Quelqu’un de notre service commercial va confirmer et vous répondra dès que possible.</p><span class="v2-wa-meta">14:35</span></div><div class="v2-wa-msg"><p>Bonjour Marcos ! C’est Camila, du service commercial. J’ai repris votre devis du KT‑4410 et je vous réponds ici.</p><span class="v2-wa-meta">15:35</span></div></div>
-        <div class="v2-q-painel">
-          <p class="v2-pill">15:35 · Bruno a lâché · retour dans la File d’attente</p>
-          <p class="v2-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 11.5-4"/><path d="M15.5 17.5l2.5 2.5 4.5-5"/></svg>Camila Duarte a pris en charge · 15:35</p>
-          <p class="v2-q-linha"><span>L’IA a retenu le client <b>13 → 14</b></span></p>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-</div>
-<section class="aprende noite" data-tema="noite">
+<section class="aprende noite" id="como" data-tema="noite">
   <div class="miolo">
     <div class="fixo">
       <p class="olho">En résumé</p>
@@ -1697,20 +1527,20 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
     </div>
     <div class="passos">
       <div class="passo rv">
-        <div><h3>1. L’IA répond à partir de votre catalogue</h3><p>Elle reconnaît codes, marques et gammes, lit photos, PDF et audio, et règle ce qu’elle peut. La demande de devis part avec pièce, quantité, ville, e‑mail et CNPJ.</p></div>
+        <div><h3>1. L’IA répond à partir de votre catalogue</h3><p>Elle reconnaît codes, marques et gammes, lit photos, PDF et audio, et règle ce qu’elle peut.</p></div>
         <div class="amostra" aria-hidden="true">
           <div class="de-para"><span class="de">KT‑4410</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="para">kit d’étanchéité · gamme KT</span></div>
           <div class="de-para"><span class="de">« flexible de 3/4 »</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="para">MH‑34‑R1 ou MH‑34‑R2 ?</span></div>
         </div>
       </div>
       <div class="passo rv">
-        <div><h3>2. Ce qui demande un humain va à votre équipe</h3><p>Sur le même numéro, sans que le client ait à contacter quelqu’un d’autre. La conversation arrive dans la file d’attente avec le résumé, et n’importe qui la prend en charge d’un clic. Le devis part de votre équipe, au prix défini par votre entreprise.</p></div>
+        <div><h3>2. Ce qui demande un humain va à votre équipe</h3><p>Sur le même numéro. La conversation arrive avec le résumé prêt, et n’importe qui la prend en charge d’un clic.</p></div>
         <div class="amostra" aria-hidden="true">
           <div class="lista"><span>pièce</span><span>quantité</span><span>ville</span><span>e-mail</span><span>CNPJ</span></div>
         </div>
       </div>
       <div class="passo rv">
-        <div><h3>3. Si la personne qui l’a prise disparaît, l’IA reprend la parole</h3><p>Pendant les heures ouvrées, après 15 minutes sans réponse, l’IA reprend la discussion avec le client sans retirer la conversation à la personne qui l’a prise. En dehors des heures ouvrées, elle revient immédiatement. Le tableau de bord prévient celui ou celle qui l’a prise, puis le responsable, et après une heure ouvrée sans réponse la conversation retourne dans la file d’attente avec le nom de la personne qui l’a lâchée.</p></div>
+        <div><h3>3. Si la personne qui l’a prise disparaît, l’IA reprend la parole</h3><p>Après 15 minutes sans réponse, l’IA reprend la discussion avec le client, et le tableau de bord prévient celui ou celle qui l’a prise, puis le responsable. Personne n’attend sans que vous le sachiez.</p></div>
         <div class="amostra" aria-hidden="true">
           <div class="tons"><span>15 min · l’IA retient le client</span><span>prévient celui qui l’a prise</span><span>puis le responsable</span><span class="vez">1 h · retour dans la file d’attente</span></div>
         </div>
@@ -1725,7 +1555,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
         <p class="olho">Vendredi, 17 h. Vous ouvrez les chiffres</p>
         <h2 class="rv-linhas" style="margin-top:16px">Vous savez enfin ce qui se passe sur votre WhatsApp</h2>
       </div>
-      <p class="sub rv">Aujourd’hui, personne ne sait combien de temps chaque client a attendu, ce que l’IA a résolu seule ni qui, dans l’équipe, a réglé quoi. Chaque conversation devient une trace, et cette trace devient la réponse aux questions du dirigeant.</p>
+      <p class="sub rv">Combien de temps chaque client a attendu, ce que l’IA a résolu seule et qui, dans l’équipe, a réglé quoi. Tout est dans le tableau de bord, sans rien configurer.</p>
     </div>
 
     <div class="mesa-painel" id="mesa" role="group" aria-label="Tableau des chiffres, avec des données de démonstration">
@@ -1766,6 +1596,8 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
         <details class="mesa-tabela"><summary>Voir sous forme de tableau</summary><div id="calor-tabela"></div></details>
       </div>
 
+      <details class="mesa-mais">
+        <summary>Voir plus de chiffres : où est allée chaque conversation, qui a fait quoi dans l’équipe, l’attente heure par heure</summary>
       <div class="mesa-duo">
         <div class="mesa-bloco">
           <div class="mesa-tit"><h3>Où est allée chaque conversation</h3><p>Du premier « bonjour » jusqu’à ce que quelqu’un règle le problème.</p></div>
@@ -1791,20 +1623,11 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
         </div>
       </div>
 
+      </details>
       <div class="mesa-dica" id="mesa-dica" role="tooltip" hidden></div>
     </div>
 
-    <div class="mesa-extra">
-      <div class="extra rv">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        <div><h3>La semaine en une seule page</h3><p>Le rapport hebdomadaire clôt la semaine pour ceux qui ne veulent pas ouvrir de graphiques : conversations, contacts hors horaires, délai de première réponse, qui a traité quoi. Seule la responsable l’ouvre.</p></div>
-      </div>
-      <div class="extra rv">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
-        <div><h3>À vous, en tableur</h3><p>Export en CSV, par agent ou par conversation. Les données appartiennent à votre entreprise et sortent du tableau de bord quand vous le souhaitez.</p></div>
-      </div>
-    </div>
-    <p class="mesa-nota">Tableau recréé avec des données fictives, construit selon les règles d’issue du tableau de bord : « résolue par l’IA » est la conversation où l’IA a répondu, où personne n’a eu à intervenir et où le client est resté 48 h sans revenir. C’est pourquoi, sur 7 jours, le taux paraît plus bas : les conversations les plus récentes sont encore ouvertes. « Sans réponse de l’IA » est une vraie défaillance, et le tableau de bord la montre au lieu de la cacher. « Ouvertes maintenant » est l’état du jour et ne change pas avec la période.</p>
+    <p class="mesa-nota">Démonstration avec des données fictives, calculées selon les mêmes règles que le vrai tableau de bord.</p>
   </div>
 </section>
 
@@ -2002,7 +1825,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
         <p class="olho">Mise en place R$ 0 · sans engagement</p>
         <h2 class="rv-linhas" style="margin-top:16px">Nous montons l’IA pour vous</h2>
       </div>
-      <p class="sub rv">Avec votre catalogue, calibrée sur les vraies conversations de votre équipe. Vous ne configurez aucun bot, et à chaque étape, il est clair ce qui vous revient et ce qui nous revient.</p>
+      <p class="sub rv">Avec votre catalogue et les vraies conversations de votre équipe. Vous ne configurez aucun bot.</p>
     </div>
     <ol class="impl-lista">
       <li class="etapa" style="--i:0">
@@ -2010,13 +1833,6 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
           <p class="num">Étape 1 sur 4</p>
           <h3>Vous envoyez le catalogue</h3>
           <p>Tel qu’il existe aujourd’hui : PDF, tableur ou votre site. Inutile de ranger quoi que ce soit avant.</p>
-          <dl class="papeis"><div><dt>Vous</dt><dd>Vous envoyez les fichiers et expliquez comment l’équipe répond.</dd></div><div><dt>Atalaia</dt><dd>Lit les marques, gammes, codes et descriptions.</dd></div></dl>
-        </div>
-        <div class="vis" aria-hidden="true">
-          <i class="varre"></i>
-          <div class="arq"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M15 4v5h5"/></svg><span>catalogue-2026.pdf</span><span>lu</span></div>
-          <div class="arq"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg><span>tableau-des-codes.xlsx</span><span>lu</span></div>
-          <div class="arq"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>votreentreprise.com.br</span><span>lecture</span></div>
         </div>
       </li>
       <li class="etapa" style="--i:1">
@@ -2024,11 +1840,6 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
           <p class="num">Étape 2 sur 4</p>
           <h3>Nous calibrons le ton</h3>
           <p>Elle apprend à partir de vraies conversations de votre équipe : comment elle salue, ce qu’elle demande en premier, quand elle fait appel à quelqu’un.</p>
-          <dl class="papeis"><div><dt>Vous</dt><dd>Vous décidez de ce qu’elle règle seule et de ce qui passe à l’équipe : devis, délais, négociation.</dd></div><div><dt>Atalaia</dt><dd>Ajuste les réponses jusqu’à ce qu’elles ressemblent à votre entreprise.</dd></div></dl>
-        </div>
-        <div class="vis" aria-hidden="true">
-          <div class="par"><span class="riscado">Cher client, tapez 1 pour les ventes.</span>
-          <div class="balao nosso" style="max-width:100%">Bonjour Marcos ! Oui, nous le proposons. Avez-vous le code de la pièce ou une photo ?</div></div>
         </div>
       </li>
       <li class="etapa" style="--i:2">
@@ -2036,13 +1847,6 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
           <p class="num">Étape 3 sur 4</p>
           <h3>Votre équipe teste avant le client</h3>
           <p>Vous discutez avec elle comme si vous étiez le client, avec les codes les plus difficiles du catalogue, et vous indiquez ce qu’il faut corriger.</p>
-          <dl class="papeis"><div><dt>Vous</dt><dd>Vous testez et validez.</dd></div><div><dt>Atalaia</dt><dd>Corrige ce qui ressort du test.</dd></div></dl>
-        </div>
-        <div class="vis" aria-hidden="true">
-          <div class="linha-dado" style="border:0;padding:0"><span>question de test</span><b>résultat</b></div>
-          <div class="linha-dado"><span>KT‑4410</span><b>reconnu</b></div>
-          <div class="linha-dado"><span>flexible de 3/4</span><b>a demandé la pression</b></div>
-          <div class="linha-dado"><span>quel est le prix ?</span><b>transmis à l’équipe</b></div>
         </div>
       </li>
       <li class="etapa" style="--i:3">
@@ -2050,25 +1854,9 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
           <p class="num">Étape 4 sur 4</p>
           <h3>Mise en ligne, sur votre numéro</h3>
           <p>L’IA et les agents sur le même WhatsApp officiel de l’entreprise. L’équipe suit tout depuis le tableau de bord et prend la main quand elle le souhaite.</p>
-          <dl class="papeis"><div><dt>Vous</dt><dd>Vous recevez le devis prêt dans la file d’attente.</dd></div><div><dt>Atalaia</dt><dd>Retient le client quand l’équipe disparaît, et montre tout en chiffres.</dd></div></dl>
-        </div>
-        <div class="vis" aria-hidden="true">
-          <div class="noar"><i></i><span>en ligne · répond</span></div>
-          <div class="linha-dado"><span>devis</span><b>dans la file d’attente de l’équipe</b></div>
-          <div class="linha-dado"><span>15 min sans réponse</span><b>l’IA a retenu</b></div>
         </div>
       </li>
     </ol>
-    <div class="sistema rv">
-      <div>
-        <p class="olho">Dialogue avec votre système</p>
-        <h3>Et votre système de gestion ?</h3>
-      </div>
-      <div class="sistema-txt">
-        <p>Avec votre système connecté, l’IA peut consulter les prix, le stock et le statut des commandes, et établir le devis avec votre grille tarifaire. Avant que vous ne souscriviez, nous examinons votre système et vous disons ce qui est possible. Service chiffré à part.</p>
-        <p class="breve"><span class="selo-breve">Bientôt</span> Connexion prête à l’emploi, via API, avec les principaux ERP du marché. Ainsi, si vous le souhaitez, tout le parcours, du devis à la vente, peut être automatisé à 100 %.</p>
-      </div>
-    </div>
     <div class="portal rv">
       <div>
         <p class="olho">Déjà client</p>
@@ -2083,24 +1871,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
   </div>
 </section>
 
-<section class="compara noite" id="comparativo" data-tema="noite">
-  <div class="miolo">
-    <p class="olho">Côte à côte</p>
-    <h2 class="rv-linhas" style="margin-top:16px">Ce qui change entre un bot classique, les plateformes et Atalaia</h2>
-    <table class="compara-tab rv">
-      <thead><tr><th scope="col"><span class="sr">Ce qu’il faut comparer</span></th><th scope="col">Bot classique</th><th scope="col">Plateforme de service client</th><th scope="col" class="nos">Atalaia</th></tr></thead>
-      <tbody>
-          <tr><th scope="row">Répond à partir de votre catalogue</th><td data-label="Bot classique">Parfois</td><td data-label="Plateforme de service client">Avec configuration</td><td class="nos" data-label="Atalaia">Oui, calibrée par nos soins</td></tr>
-          <tr><th scope="row">Votre équipe sur le même numéro</th><td data-label="Bot classique">Non</td><td data-label="Plateforme de service client">Oui</td><td class="nos" data-label="Atalaia">Oui</td></tr>
-          <tr><th scope="row">Prévient la personne qui l’a prise et le responsable quand le client reste sans réponse</th><td data-label="Bot classique">Non</td><td data-label="Plateforme de service client">Si vous la configurez</td><td class="nos" data-label="Atalaia">Oui, prêt à l’emploi</td></tr>
-          <tr><th scope="row">Montre qui est resté en attente</th><td data-label="Bot classique">Non</td><td data-label="Plateforme de service client">Vous construisez le rapport</td><td class="nos" data-label="Atalaia">Oui, sans configuration</td></tr>
-          <tr><th scope="row">Mise en place</th><td data-label="Bot classique">Vous la montez</td><td data-label="Plateforme de service client">Généralement facturée</td><td class="nos" data-label="Atalaia">R$ 0, nous la montons</td></tr>
-          <tr><th scope="row">Facture par membre de l’équipe</th><td data-label="Bot classique">Sans objet</td><td data-label="Plateforme de service client">En général, oui</td><td class="nos" data-label="Atalaia">Non</td></tr>
-          <tr><th scope="row">Consulte prix et stock dans votre système</th><td data-label="Bot classique">Non</td><td data-label="Plateforme de service client">Avec intégration</td><td class="nos" data-label="Atalaia">Avec intégration, chiffrée à part</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+
 
 <section class="nuncas dia" data-tema="dia">
   <div class="miolo">
@@ -2151,12 +1922,15 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
       <li>Mise en place R$ 0</li>
       <li>Appels WhatsApp inclus, activés dès que votre compte atteint le niveau exigé par Meta</li>
     </ul>
+    <details class="mesa-mais precos-mais">
+      <summary>Règles : dépassement, engagement, réajustement et numéro</summary>
     <div class="regras rv">
       <p><b>Au-delà de votre offre ?</b> Chaque conversation supplémentaire coûte R$ 3. Avec Essentiel, vous ne payez jamais plus qu’avec Croissance. Avec Croissance, au-delà de 1 400 conversations dans le mois, nous vous contactons pour parler d’Expansion avant de facturer le dépassement.</p>
       <p><b>Mensuel sans engagement.</b> L’annuel bénéficie de 15 % de remise, avec un contrat de 12 mois. À partir du 13e mois, le tarif est réajusté une fois par an selon l’IPCA, l’indice officiel des prix à la consommation au Brésil.</p>
       <p><b>Le numéro est à vous,</b> dans votre compte Meta Business. Les tarifs WhatsApp sont facturés directement par Meta ; Atalaia n’ajoute rien.</p>
       <p><b>Vous voulez nous avoir à vos côtés ?</b> Mise en place accompagnée, avec formation et suivi de votre équipe : R$ 5 000, en option.</p>
     </div>
+    </details>
     <p class="nota rv">Une conversation correspond à chaque client qui vous écrit, compté une fois par jour.</p>
   </div>
 </section>
@@ -2178,14 +1952,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
   </div>
 </section>
 
-<section class="nome noite" data-tema="noite">
-  <svg class="gigante" viewBox="0 0 608 170" overflow="visible" aria-hidden="true" focusable="false"><use href="#logo"/><circle class="atalaia-brasa" cx="480" cy="16" r="16" fill="var(--brasa)"/></svg>
-  <div class="miolo">
-    <p class="assina">Pourquoi « Atalaia »</p>
-    <h2 class="rv-linhas">Celui qui veille pour que personne ne reste à attendre.</h2>
-    <p class="rv">Dans les villes d’autrefois, le guetteur était le premier à voir qui arrivait. <b>C’est ce que nous faisons pour votre service client :</b> quelqu’un garde un œil sur chaque conversation, du premier bonjour jusqu’à la réponse de votre équipe, pour qu’aucun de vos clients ne passe inaperçu.</p>
-  </div>
-</section>
+
 
 <section class="fecho dia" data-tema="dia">
   <div class="miolo">
@@ -2256,363 +2023,7 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/SplitText.min.js" integrity="sha384-SWJ0lLVRoipvHh59xj0pL7uC7Ih51F+5smaFtrG+2nr+TlDZU5SYJHmxfolbeNTr" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script>
-(function () {
-  var N = 1;
 
-  var I = {
-    volta: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
-    sinal: '<svg width="46" height="12" viewBox="0 0 46 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 10v-1M6 10V7M10 10V5M14 10V3"/><path d="M20 5.5a7 7 0 0 1 9 0M22.2 8a3.6 3.6 0 0 1 4.6 0"/><rect x="33" y="2.5" width="11" height="7" rx="2"/></svg>',
-    ck: '<svg class="v2-ck" width="16" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6.5-7.5"/><path d="M7.5 8.6l.6.4 6.9-7.5"/></svg>',
-    mic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
-    caixa: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h4.5l1 2h5l1-2H20"/></svg>',
-    pessoa: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>',
-    hist: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></svg>',
-    graf: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>',
-    sino: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
-    assumir: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 11.5-4"/><path d="M15.5 17.5l2.5 2.5 4.5-5"/></svg>',
-    ok: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'
-  };
-
-  var css = '';
-
-  function msgCel(em, eu, texto, hora, extra) {
-    return '<div class="v2-wa-msg' + (eu ? ' is-eu' : '') + '"' + (em ? ' data-em="' + em + '"' : '') + '><p>' + texto + '</p>' +
-      '<span class="v2-wa-meta">' + (extra || '') + hora + (eu ? '<span class="v2-cks">' + I.ck + '</span>' : '') + '</span></div>';
-  }
-  function msgPainel(em, tipo, quem, hora, texto) {
-    return '<div class="v2-pm' + (tipo ? ' is-' + tipo : '') + '"' + (em ? ' data-em="' + em + '"' : '') + '><small>' + quem + ' · <i>' + hora + '</i></small>' + texto + '</div>';
-  }
-  var MARCOS = 'Marcos · Serra Preta Peças', IA = 'Assistant Votre Entreprise';
-  var ROT_CEL = 'WhatsApp de Marcos (client)';
-  var TX = {
-    m1: 'Bonjour ! Avez-vous le KT‑4410 ? J’en ai besoin de 2.',
-    e2: 'Oui, nous le proposons : le KT‑4410 est le kit d’étanchéité de la gamme KT. Pouvez-vous m’envoyer votre CNPJ et votre e‑mail pour le devis ?',
-    m3: 'CNPJ 00.000.000/0001‑00 · achats@<wbr>monentreprise.com.br',
-    e4: 'C’est noté ! J’ai transmis le dossier à notre service commercial, tout est prêt.',
-    e5: 'Bonjour Marcos ! C’est Bruno, je vous envoie le devis tout de suite.',
-    m6: 'Bruno, pouvez-vous me l’envoyer encore aujourd’hui ?',
-    e7: 'Bonjour Marcos ! J’ai noté que vous en avez besoin pour aujourd’hui. Quelqu’un de notre service commercial va confirmer et vous répondra dès que possible.',
-    e8: 'Bonjour Marcos ! C’est Camila, du service commercial. J’ai repris votre devis du KT‑4410 et je vous réponds ici.'
-  };
-  var FAIXA = '<b>L’IA répond au client depuis 14:35, car Bruno n’a pas répondu.</b>' +
-    '<p><span>Prise en charge par <strong>Bruno Sales</strong>. Seule la personne qui l’a prise répond.</span><span class="v2-faixa-btn">' + I.assumir + 'Reprendre à la place de Bruno</span></p>';
-
-  var celVisto = msgCel('m6', true, TX.m6, '14:20', '').replace('<span class="v2-cks">' + I.ck + '</span>',
-    '<span class="v2-visto">vu</span><span class="v2-cks">' + I.ck + I.ck.replace('class="v2-ck"', 'class="v2-ck v2-ck-visto"') + '</span>');
-
-  var html = '';
-
-  var T = {
-    m1: .35, v1: .8, p1: 1.35, dig1: 1.55, p2: 2.3, fi12: 2.5, v2: 2.6, e2: 3.15,
-    m3: 3.8, v3: 4.1, p3: 4.65, fi34: 4.85, p4: 5.1, v4: 5.3, p4f: 5.45, e4: 5.85,
-    c2: 6.3, s2: 6.5, p5: 7.1, v5: 7.3, e5: 7.85,
-    c3: 8.6, m6: 8.8, v6: 9.1, p6: 9.65, visto: 9.95, sil0: 10.1, sil1: 14.1,
-    c4: 14.3, snap: 14.3, p7: 14.4, v7: 14.45, chega: 14.95, av1: 15.9, av2: 16.8,
-    h1535: 17.7, s8: 18.4, p8: 18.8, v8: 19.0, e8: 19.55, cont: 19.95, fim: 21.4
-  };
-  var CAPS = [{ t: 0, fim: T.c2 }, { t: T.c2, fim: T.c3 }, { t: T.c3, fim: T.c4 }, { t: T.c4, fim: T.fim }];
-  var BATIDAS = [0, T.c2, T.c3, T.c4, T.h1535];
-  var POUSO = [0, T.s2 + .2, T.m6 + .2, T.chega + .35];
-  var LEGENDAS = [
-    '<b>14:02</b>L’IA répond en quelques secondes, remplit la fiche et envoie la conversation dans la File d’attente.',
-    '<b>14:06</b>Bruno prend en charge. La conversation est à lui : seule la personne qui l’a prise répond.',
-    '<b>14:20</b>Personne ne répond. L’horloge des heures ouvrées tourne. En dehors des heures ouvrées, l’IA intervient immédiatement.',
-    '<b>14:35</b>L’IA revient sans retirer la conversation à Bruno. Le tableau de bord prévient Bruno puis la responsable.',
-    '<b>15:35</b>Une heure ouvrée sans Bruno : la conversation retourne dans la File d’attente et Camila la prend en charge. L’IA a retenu le client.'
-  ];
-  var ESTADOS = [
-    { t: 0, chip: 'Nouveau client', ouro: false, dono: 'personne pour l’instant · l’IA répond', av: 'IA', tipo: 'ia' },
-    { t: T.p4, chip: 'En attente d’un agent', ouro: true, dono: 'personne · dans la File d’attente', av: '', tipo: 'fila' },
-    { t: T.s2, chip: 'En cours de traitement', ouro: false, dono: 'Bruno Sales', av: 'BS', tipo: 'time' },
-    { t: T.h1535, chip: 'En attente d’un agent · Bruno a lâché', ouro: true, dono: 'personne · retour dans la File d’attente', av: '', tipo: 'fila' },
-    { t: T.s8, chip: 'En cours de traitement', ouro: false, dono: 'Camila Duarte', av: 'CD', tipo: 'time' }
-  ];
-  var DIGITA = [
-    { a: T.dig1, b: T.p2, quem: 'Assistant en train d’écrire' },
-    { a: T.s2 + .25, b: T.p5, quem: 'Bruno écrit' },
-    { a: T.s8 + .1, b: T.p8, quem: 'Camila écrit' }
-  ];
-  var ANTES_DE_DIGITAR = { p1: 1, s2: 1, s8: 1 };
-  var VIAGENS = [[T.v1, 0, 1], [T.v2, 1, 0], [T.v3, 0, 1], [T.v4, 1, 0], [T.v5, 1, 0], [T.v6, 0, 1], [T.v7, 1, 0], [T.v8, 1, 0]];
-
-  function dois(n) { return n < 10 ? '0' + n : '' + n; }
-  function espera(t) {
-    if (t < T.sil0) return 0;
-    if (t < T.sil1) return Math.floor(15 * (t - T.sil0) / (T.sil1 - T.sil0));
-    return 15;
-  }
-  function hora(t) {
-    if (t < T.m3) return '14:02';
-    if (t < T.s2) return '14:05';
-    if (t < T.m6) return '14:06';
-    if (t < T.h1535) return '14:' + dois(20 + espera(t));
-    return '15:35';
-  }
-
-  function init(raiz) {
-    var sec = raiz.querySelector('.v2');
-    var g = window.gsap, ST = window.ScrollTrigger;
-    if (!sec) return function () {};
-    if (!g || !ST) { sec.classList.add('is-estatico'); return function () {}; }
-    g.registerPlugin(ST);
-
-    function $(s) { return sec.querySelector(s); }
-    function $$(s) { return [].slice.call(sec.querySelectorAll(s)); }
-    var filme = $('.v2-filme'), fio = $('.v2-fio'), cel = $('.v2-cel'), painel = $('.v2-painel');
-    var carro = $('.v2-carro'), brasa = $('.v2-brasa'), halo = $('.v2-brasa-halo'), nucleo = $('.v2-brasa-nucleo'), bQuente = $('.v2-brasa-quente');
-    var linha = $('.v2-fio-linha'), quente = $('.v2-fio-quente'), luz = $('.v2-fio-luz');
-    var portoA = $('.v2-porto-a'), portoB = $('.v2-porto-b'), ondaA = $('.v2-porto-a .v2-onda'), ondaB = $('.v2-porto-b .v2-onda');
-    var relogio = $('.v2-relogio'), relH = $('.v2-relogio-h'), horaFio = $('.v2-hora-fio'), nota = $('.v2-nota'), silEl = $('[data-sil]');
-    var celVp = $('.v2-wa-chat'), celTr = $('.v2-wa-chat .v2-trilho'), pVp = $('.v2-p-chat'), pTr = $('.v2-p-chat .v2-trilho');
-    var estadoEl = $('[data-estado]'), esperaBox = $('.v2-espera'), espOuro = $('.v2-espera-ouro'), espQ = $('.v2-espera-queimado');
-    var donoEl = $('[data-dono]'), donoAv = $('[data-dono-av]'), donoRow = $('.v2-p-dono');
-    var faixa = $$('.v2-painel .v2-faixa'), faixaBrilho = $$('.v2-painel .v2-faixa .v2-brilho'), celBrilho = $('.v2-cel .v2-brilho'), fichaBox = $('.v2-p-ficha');
-    var digP = $('.v2-digitando'), digPTxt = $('[data-digita-p]'), celSub = $('[data-digita]');
-    var avisos = $$('.v2-aviso'), cont = $$('.v2-cont > span'), segurou = $('.v2-segurou'), clarao = $('.v2-clarao');
-    var visto = $$('.v2-cel .v2-visto, .v2-cel .v2-ck-visto');
-    var horaEls = $$('.v2-palco [data-hora]'), esperaEls = $$('[data-espera]');
-    var caps = $$('.v2-cap'), capFill = $$('.v2-cap-barra i'), legenda = $('.v2-legenda');
-    var vivo = true, capAtual = -1;
-    if (document.querySelector('.proto-picker')) sec.classList.add('v2-com-pilula');
-
-    var topoEl = document.getElementById('topo') || document.querySelector('.ctx-topo');
-    function topoH() { var h = topoEl ? topoEl.getBoundingClientRect().height : 0; return Math.round(h > 0 ? h : 64); }
-
-    function txt(el, v) { if (el && el.__v !== v) { el.textContent = v; el.__v = v; } }
-    function render(t) {
-      var h = hora(t), esp = espera(t), k, e = ESTADOS[0], d = null, atual = 0, batida = 0;
-      for (k = 0; k < horaEls.length; k++) txt(horaEls[k], h);
-      for (k = 0; k < esperaEls.length; k++) txt(esperaEls[k], 'attend depuis ' + esp + ' min');
-      txt(silEl, t < T.chega ? esp + ' min sans réponse' : (t < T.h1535 ? 'l’IA a répondu' : '1 h ouvrée sans Bruno'));
-      for (k = 0; k < ESTADOS.length; k++) if (ESTADOS[k].t <= t) e = ESTADOS[k];
-      if (estadoEl.__e !== e) {
-        estadoEl.__e = e;
-        estadoEl.textContent = e.chip;
-        estadoEl.className = 'v2-chip ' + (e.ouro ? 'is-ouro' : 'is-neutro');
-        donoEl.textContent = e.dono;
-        donoAv.textContent = e.av;
-        donoAv.className = 'v2-dono-av is-' + e.tipo;
-      }
-      for (k = 0; k < DIGITA.length; k++) if (t >= DIGITA[k].a && t < DIGITA[k].b) d = DIGITA[k];
-      txt(celSub, d ? 'écrit…' : 'Compte professionnel');
-      if (d) txt(digPTxt, d.quem);
-      for (k = 0; k < CAPS.length; k++) if (t >= CAPS[k].t) atual = k;
-      for (k = 0; k < caps.length; k++) {
-        var p = Math.max(0, Math.min(1, (t - CAPS[k].t) / (CAPS[k].fim - CAPS[k].t))).toFixed(3);
-        if (capFill[k].__p !== p) { capFill[k].__p = p; capFill[k].style.transform = 'scaleX(' + p + ')'; }
-      }
-      if (capAtual !== atual) {
-        capAtual = atual;
-        for (k = 0; k < caps.length; k++) { if (k === atual) caps[k].setAttribute('aria-current', 'step'); else caps[k].removeAttribute('aria-current'); }
-      }
-      for (k = 0; k < BATIDAS.length; k++) if (t >= BATIDAS[k]) batida = k;
-      if (legenda.__i !== batida) { legenda.__i = batida; legenda.innerHTML = LEGENDAS[batida]; }
-    }
-
-    function desl(vp, itens, i, folga) {
-      if (i < 0) return 0;
-      var H = vp.clientHeight, max = 0, k, el, f;
-      for (k = 0; k <= i; k++) {
-        el = itens[k];
-        f = ANTES_DE_DIGITAR[el.getAttribute('data-em')] ? Math.min(folga, Math.round(H * .2)) : 12;  
-        max = Math.max(max, el.offsetTop + el.offsetHeight + f - H);
-      }
-      return Math.max(0, max);
-    }
-
-    function montarCena(celular) {
-      sec.style.setProperty('--v2-topo', topoH() + 'px');
-      var EIXO = celular ? 'y' : 'x', PCT = celular ? 'yPercent' : 'xPercent';
-      var ESC = celular ? 'scaleY' : 'scaleX', ESP = celular ? 'scaleX' : 'scaleY';
-      var sep = celular ? 8 : 16;
-      function esticado() { var G = Math.max(1, celular ? fio.clientHeight : fio.clientWidth); return (G + 2 * sep) / G; }
-      var o, o0;
-
-      var celItens = $$('.v2-wa-chat .v2-trilho > [data-em]');
-      var pItens = $$('.v2-p-chat .v2-trilho > [data-em]');
-      var fichas = $$('.v2-fi[data-fi]');
-      g.set(celItens.concat(pItens), { opacity: 0, y: 10 });
-      g.set(fichas, { opacity: 0, scale: .9 });
-      g.set(faixa.concat([digP], avisos), { opacity: 0 });
-      g.set(faixa, { y: -8 });
-      g.set(avisos, { y: 8 });
-      g.set(cont[1], { yPercent: 100, opacity: 0 });
-      g.set([esperaBox, espQ, quente, bQuente, relogio, nota, clarao, ondaA, ondaB, luz, celBrilho].concat(faixaBrilho, visto), { opacity: 0 });
-      g.set(relogio, { scale: .85 });
-      g.set(esperaBox, { display: 'none' });
-      g.set(nucleo, { filter: 'brightness(1)' });
-      g.set(carro, { xPercent: 0, yPercent: 0 });
-      o = {}; o[ESC] = 0; o.transformOrigin = celular ? '50% 100%' : '100% 50%'; g.set(luz, o);
-      if (celular) g.set(segurou, { opacity: 0 });
-
-      var tl = g.timeline({
-        defaults: { lazy: false },
-        scrollTrigger: {
-          trigger: filme,
-          start: function () { return 'top ' + topoH() + 'px'; },
-          end: celular ? '+=240%' : '+=300%',
-          pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
-          onToggle: function (self) { if (respira) { if (self.isActive) respira.play(); else respira.pause(); } }
-        }
-      });
-
-      function entra(itens, vp, trilho, folga) {
-        itens.forEach(function (el, i) {
-          var t = T[el.getAttribute('data-em')];
-          tl.to(el, { opacity: 1, y: 0, duration: .42, ease: 'power3.out' }, t);
-          tl.fromTo(trilho, { y: function () { return -desl(vp, itens, i - 1, folga); } },
-            { y: function () { return -desl(vp, itens, i, folga); }, duration: .32, ease: 'power3.out', immediateRender: false }, t);
-        });
-      }
-      entra(celItens, celVp, celTr, 12);
-      entra(pItens, pVp, pTr, 40);
-
-      fichas.forEach(function (el, i) {
-        tl.to(el, { opacity: 1, scale: 1, duration: .32, ease: 'power3.out' }, T[el.getAttribute('data-fi')] + (i % 2) * .15);
-      });
-
-      var onde = 0;
-      VIAGENS.forEach(function (v) {
-        var t = v[0], de = v[1], para = v[2], rapida = t === T.v7, dur = rapida ? .5 : .55, a;
-        if (de !== onde) {
-          tl.to(brasa, { opacity: 0, duration: .12, ease: 'power2.out' }, t - .3);
-          a = {}; a[PCT] = de * 100; tl.set(carro, a, t - .16);
-          tl.to(brasa, { opacity: 1, duration: .14, ease: 'power2.out' }, t - .15);
-        }
-        a = {}; a[PCT] = para * 100; a.duration = dur; a.ease = rapida ? 'power3.out' : 'power2.out';
-        tl.to(carro, a, t);
-        tl.fromTo(para ? ondaB : ondaA, { scale: .5, opacity: .9 }, { scale: rapida ? 4.2 : 2.2, opacity: 0, duration: rapida ? .9 : .6, ease: 'power2.out', immediateRender: false }, t + dur - .02);
-        onde = para;
-      });
-
-      DIGITA.forEach(function (w) {
-        tl.fromTo(digP, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .2, ease: 'power2.out', immediateRender: false }, w.a);
-        tl.to(digP, { opacity: 0, duration: .15, ease: 'power2.out' }, w.b - .08);
-      });
-
-      [T.p4, T.s2, T.h1535, T.s8].forEach(function (t) {
-        tl.fromTo(estadoEl, { scale: .92, opacity: .35 }, { scale: 1, opacity: 1, duration: .32, ease: 'power3.out', immediateRender: false }, t);
-        tl.fromTo(donoRow, { scale: .92, opacity: .35 }, { scale: 1, opacity: 1, duration: .32, ease: 'power3.out', immediateRender: false }, t + .06);
-      });
-
-      var dS = T.sil1 - T.sil0;
-      if (celular) tl.to(fichaBox, { opacity: 0, duration: .3, ease: 'power2.out' }, T.c2);
-      tl.set(esperaBox, { display: 'inline-grid' }, T.p6);
-      tl.to(esperaBox, { opacity: 1, duration: .3, ease: 'power2.out' }, T.p6);
-      tl.to(visto, { opacity: 1, duration: .25, ease: 'power2.out' }, T.visto);
-      tl.to(horaFio, { opacity: 0, duration: .2, ease: 'power2.out' }, T.p6);
-      tl.to(relogio, { opacity: 1, scale: 1, duration: .45, ease: 'power3.out' }, T.p6);
-      tl.to(nota, { opacity: 1, duration: .5, ease: 'power2.out' }, T.sil0 + 1);
-      o = {}; o[EIXO] = -sep; o.duration = dS; o.ease = 'none';
-      tl.to([cel, portoA], o, T.sil0);
-      o = {}; o[EIXO] = sep; o.duration = dS; o.ease = 'none';
-      tl.to([painel, portoB, brasa], o, T.sil0);
-      o0 = {}; o0[ESC] = 1; o0[ESP] = 1;
-      o = {}; o[ESC] = esticado; o[ESP] = .55; o.duration = dS; o.ease = 'none'; o.immediateRender = false;
-      tl.fromTo(linha, o0, o, T.sil0);
-      tl.to([quente, bQuente, espQ], { opacity: 1, duration: dS, ease: 'none' }, T.sil0);
-      tl.to(espOuro, { opacity: 0, duration: dS, ease: 'none' }, T.sil0);
-      for (var m = 1; m <= 15; m++) {
-        tl.fromTo(relH, { scale: 1.07 }, { scale: 1, duration: .2, ease: 'power2.out', immediateRender: false }, T.sil0 + m * dS / 15);
-      }
-
-      o = {}; o[EIXO] = 0; o.duration = .6; o.ease = 'back.out(2.2)';
-      tl.to([cel, painel, portoA, portoB, brasa], o, T.snap);
-      o0 = {}; o0[ESC] = esticado; o0[ESP] = .55;
-      o = {}; o[ESC] = 1; o[ESP] = 1; o.duration = .6; o.ease = 'back.out(2.2)'; o.immediateRender = false;
-      tl.fromTo(linha, o0, o, T.snap);
-      tl.to([quente, bQuente], { opacity: 0, duration: .7, ease: 'power2.out' }, T.snap + .1);
-      tl.to(nucleo, { scale: 2, filter: 'brightness(1.6)', duration: .16, ease: 'power2.out' }, T.snap);
-      tl.to(nucleo, { scale: 1, filter: 'brightness(1)', duration: .6, ease: 'power2.out' }, T.v7 + .1);
-      tl.fromTo(ondaB, { scale: .5, opacity: 1 }, { scale: 3.4, opacity: 0, duration: .7, ease: 'power2.out', immediateRender: false }, T.snap);
-      tl.set(luz, { opacity: 1 }, T.v7);
-      o0 = {}; o0[ESC] = 0;
-      o = {}; o[ESC] = 1; o.duration = .5; o.ease = 'power3.out'; o.immediateRender = false;
-      tl.fromTo(luz, o0, o, T.v7);
-      tl.to(luz, { opacity: 0, duration: 1, ease: 'power2.out' }, T.chega);
-      tl.to(faixa, { opacity: 1, y: 0, duration: .45, ease: 'power3.out' }, T.chega);
-      tl.fromTo(faixaBrilho.concat([celBrilho]), { opacity: 0 }, { opacity: 1, duration: .15, ease: 'power2.out', immediateRender: false }, T.chega);
-      tl.to(faixaBrilho.concat([celBrilho]), { opacity: 0, duration: 1.3, ease: 'power2.out' }, T.chega + .2);
-      tl.fromTo(clarao, { opacity: 0 }, { opacity: 1, duration: .2, ease: 'power2.out', immediateRender: false }, T.chega);
-      tl.to(clarao, { opacity: 0, duration: 1.5, ease: 'power2.out' }, T.chega + .25);
-      tl.to([relogio, nota], { opacity: 0, duration: .4, ease: 'power2.out' }, T.chega + .7);
-      tl.to(horaFio, { opacity: 1, duration: .3, ease: 'power2.out' }, T.chega + .9);
-
-      tl.to(avisos[0], { opacity: 1, y: 0, duration: .35, ease: 'power3.out' }, T.av1);
-      tl.to(avisos[0], { opacity: 0, y: -8, duration: .25, ease: 'power2.out' }, T.av2 - .1);
-      tl.to(avisos[1], { opacity: 1, y: 0, duration: .35, ease: 'power3.out' }, T.av2);
-
-      tl.to(faixa.concat([esperaBox]), { opacity: 0, duration: .35, ease: 'power2.out' }, T.h1535);
-      tl.set(esperaBox, { display: 'none' }, T.h1535 + .36);
-      tl.to(avisos[1], { opacity: 0, duration: .3, ease: 'power2.out' }, T.h1535);
-      if (celular) tl.to(segurou, { opacity: 1, duration: .3, ease: 'power2.out' }, T.h1535 + .35);
-      tl.to(horaFio, { opacity: 0, duration: .2, ease: 'power2.out' }, T.h1535);
-      tl.fromTo(relogio, { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .45, ease: 'power3.out', immediateRender: false }, T.h1535);
-      tl.to(relogio, { opacity: 0, duration: .35, ease: 'power2.out' }, T.s8 + .2);
-      tl.to(horaFio, { opacity: 1, duration: .3, ease: 'power2.out' }, T.s8 + .4);
-      tl.to(cont[0], { yPercent: -100, opacity: 0, duration: .45, ease: 'power3.out' }, T.cont);
-      tl.to(cont[1], { yPercent: 0, opacity: 1, duration: .45, ease: 'power3.out' }, T.cont);
-      tl.fromTo(segurou, { scale: 1 }, { scale: 1.06, duration: .18, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, T.cont);
-      tl.to({}, { duration: .01 }, T.fim);
-
-      tl.eventCallback('onUpdate', function () { render(tl.time()); });
-      render(0);
-
-      var respira = g.fromTo(halo, { scale: 1, opacity: .5 }, { scale: 2.1, opacity: .06, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true });
-      if (tl.scrollTrigger && tl.scrollTrigger.isActive) respira.play();
-
-      var pGuardado = -1;
-      function guardar() { var st = tl.scrollTrigger; pGuardado = st ? st.progress : -1; }
-      function restaurar() {
-        var st = tl.scrollTrigger;
-        if (st && pGuardado > 0 && pGuardado < 1) st.scroll(st.start + pGuardado * (st.end - st.start));
-        pGuardado = -1;
-      }
-      ST.addEventListener('refreshInit', guardar);
-      ST.addEventListener('refresh', restaurar);
-
-      function ir(ev) {
-        var i = +ev.currentTarget.getAttribute('data-i'), st = tl.scrollTrigger;
-        if (!st) return;
-        var y = st.start + (st.end - st.start) * (POUSO[i] / tl.duration());
-        window.scrollTo({ top: Math.round(y) + 2, behavior: 'smooth' });
-      }
-      caps.forEach(function (b) { b.addEventListener('click', ir); });
-      return function () {
-        caps.forEach(function (b) { b.removeEventListener('click', ir); b.removeAttribute('aria-current'); });
-        capFill.forEach(function (f) { f.style.transform = ''; f.__p = null; });
-        capAtual = -1;
-        ST.removeEventListener('refreshInit', guardar);
-        ST.removeEventListener('refresh', restaurar);
-        respira.kill();
-      };
-    }
-
-    var mm = g.matchMedia();
-    mm.add({ mov: '(prefers-reduced-motion: no-preference)', calmo: '(prefers-reduced-motion: reduce)', curto: '(max-height: 599px)', cel: '(max-width: 760px)' }, function (ctx) {
-      if (!vivo || !document.documentElement.contains(sec)) return;  
-      if (ctx.conditions.calmo || ctx.conditions.curto) { sec.classList.add('is-estatico'); return function () { sec.classList.remove('is-estatico'); }; }
-      return montarCena(ctx.conditions.cel);
-    });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (vivo) ST.refresh(); });
-
-    var mo = new MutationObserver(function () { if (!document.documentElement.contains(sec)) limpeza(); });
-    mo.observe(raiz, { childList: true });
-    function limpeza() {
-      if (!vivo) return;
-      vivo = false;
-      mo.disconnect();
-      mm.kill(true);
-    }
-    return limpeza;
-  }
-
-  var alvo = document.getElementById('como-cena');
-  if (alvo) init(alvo);
-})();
-
-</script>
 <script>
 (function () {
   var conversa = document.getElementById("demo-conversa"), chipsEl = document.getElementById("demo-chips");
@@ -3366,16 +2777,8 @@ footer .idioma a[aria-current="true"] { color: var(--pedra); }
     gsap.from(".palco .lado", { y: 28, duration: 1, ease: "power3.out", stagger: .15, delay: .15, clearProps: "transform" });
     gsap.from(".fio span", { scale: .6, duration: .6, delay: .9, ease: "back.out(2)", clearProps: "transform" });
 
-    var etapas = gsap.utils.toArray(".etapa");
-    if (!c.baixa) etapas.forEach(function (e, i) {
-      if (i === etapas.length - 1) return;
-      var presoEm = function (k) { return topo.offsetHeight + 20 + k * 18; };
-      gsap.to(e, { scale: .955 + i * .015, ease: "none", scrollTrigger: { trigger: etapas[i + 1], scrub: true,
-        start: function () { return "top " + (presoEm(i) + e.offsetHeight) + "px"; }, end: function () { return "top " + presoEm(i + 1) + "px"; } } });
-    });
 
 
-    gsap.fromTo(".nome .gigante", { xPercent: 6 }, { xPercent: -6, ease: "none", scrollTrigger: { trigger: ".nome", start: "top bottom", end: "bottom top", scrub: true } });
   });
   window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 
