@@ -613,6 +613,7 @@ button.diag-enviar { border: 0; cursor: pointer; font: inherit; font-weight: 650
 .zap-flut:focus-visible { outline: 3px solid var(--pedra); outline-offset: 3px; box-shadow: 0 0 0 6px var(--carvao); }
 .zap-flut svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .zap-flut { transition: none; } }
+@media (max-width: 639px) { .zap-flut { width: 60px; height: 60px; min-height: 0; padding: 0; justify-content: center; } .zap-flut span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .zap-flut svg { width: 28px; height: 28px; } }
 .plano .anual { font-family: var(--mono); font-size: var(--t-1); color: var(--ouro-claro); }
 .inclui { margin-top: clamp(28px, 3vw, 40px); display: grid; gap: 10px 28px; list-style: none; }
 @media (min-width: 700px) { .inclui { grid-template-columns: 1fr 1fr; } }
@@ -1601,6 +1602,7 @@ footer .legal { color: #949A93; font-size: var(--t-1); border-top: 1px solid rgb
                 <span class="p3d-tr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><small>Internos</small></span>
                 <span class="p3d-tr"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><small>Telefone</small></span>
                 <span class="p3d-tr p3d-tr-num"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-8"/></svg><small>Números</small></span>
+                <span class="p3d-tr p3d-tr-cer"><svg viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg><small>Cérebro</small></span>
               </div>
               <span class="p3d-por"><small>por</small><b>atalaia</b></span>
             </div>
@@ -1912,24 +1914,23 @@ footer .legal { color: #949A93; font-size: var(--t-1); border-top: 1px solid rgb
   </div>
 </section>
 <a class="zap-flut" href="https://wa.me/553198314312?text=Falar%20com%20a%20equipe" target="_blank" rel="noopener" aria-label="Falar com a equipe da Atalaia no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Falar com a equipe</span></a>
+<!-- O botão flutuante fica sempre à vista, em todas as telas (pedido do Túlio, 03/12/2026). -->
 <script>
-/* O botão flutuante só aparece quando o botão do topo sai da tela, para não ter dois iguais à vista. */
+/* Sempre à vista. Quando as abas da demonstração do painel estão na tela e o botão ficaria por cima delas, ele sobe. */
 (function () {
-  var f = document.querySelector('.zap-flut'), alvo = document.querySelector('.hero .cta');
-  if (!f || !alvo || !('IntersectionObserver' in window)) return;
-  function mostra(sim) { f.classList.toggle('oculto', !sim); if (sim) { f.removeAttribute('aria-hidden'); f.removeAttribute('tabindex'); } else { f.setAttribute('aria-hidden', 'true'); f.setAttribute('tabindex', '-1'); } }
-  mostra(false);
-  /* Recolhe ao rolar para baixo (para não cobrir o texto que a pessoa está lendo) e volta ao rolar para cima. */
-  var foraDoTopo = false, descendo = false, ultimoY = window.scrollY, pedido = false;
-  function atualiza() { mostra(foraDoTopo && !descendo); }
-  window.addEventListener('scroll', function () {
-    if (pedido) return; pedido = true;
-    requestAnimationFrame(function () {
-      pedido = false; var y = window.scrollY, dy = y - ultimoY;
-      if (Math.abs(dy) > 6) { descendo = dy > 0; ultimoY = y; atualiza(); }
-    });
-  }, { passive: true });
-  new IntersectionObserver(function (es) { foraDoTopo = !es[0].isIntersecting; atualiza(); }).observe(alvo);
+  var f = document.querySelector('.zap-flut'), abas = document.querySelector('.p3d-abas');
+  if (!f || !abas) return;
+  var naTela = false, pedido = false;
+  function ajusta() {
+    pedido = false; f.style.bottom = '';
+    if (!naTela) return;
+    var ra = abas.getBoundingClientRect(), rf = f.getBoundingClientRect();
+    if (rf.left < ra.right && rf.right > ra.left && rf.bottom > ra.top && rf.top < ra.bottom) f.style.bottom = (innerHeight - ra.top + 12) + 'px';
+  }
+  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(ajusta); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { naTela = es[0].isIntersecting; pede(); }).observe(abas);
+  else naTela = true;
+  addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede);
 })();
 </script>
 </main>
